@@ -3,14 +3,14 @@
  "tool": "claude",
  "observed_from": "2.1.226",
  "base": {
-  "version": "2.1.238",
-  "date": "2026-08-20",
+  "version": "2.1.241",
+  "date": "2026-08-22",
   "platforms": [
    "Linux",
    "Windows",
    "macOS"
   ],
-  "extractor": 3,
+  "extractor": 4,
   "surface": {
    "help": "Claude Code - starts an interactive session by default, use -p/--print for",
    "verbs": {
@@ -1364,6 +1364,33 @@
   }
  },
  "deltas": {
+  "2.1.240": {
+   "date": "2026-08-22",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.1.239": {
+   "date": "2026-08-21",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.1.238": {
+   "date": "2026-08-20",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
   "2.1.237": {
    "date": "2026-08-19",
    "platforms": [
@@ -1371,7 +1398,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "revert": {
     "plugin.install\tyes": {
      "flags": [
@@ -1404,7 +1431,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.1.235": {
    "date": "2026-08-18",
@@ -1413,7 +1440,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.1.234": {
    "date": "2026-08-17",
@@ -1422,7 +1449,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.1.233": {
    "date": "2026-08-14",
@@ -1431,7 +1458,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.1.232": {
    "date": "2026-08-13",
@@ -1440,7 +1467,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "verbs": {
     "plugin.validate": {
      "help": "Validate a plugin or marketplace manifest"
@@ -1454,7 +1481,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.1.229": {
    "date": "2026-08-12",
@@ -1463,7 +1490,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.1.228": {
    "date": "2026-08-11",
@@ -1472,7 +1499,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "plugin.install\tyes",
     "plugin.update\tyes"
@@ -1485,7 +1512,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.1.226": {
    "date": "2026-08-09",
@@ -1494,7 +1521,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   }
  }
 }

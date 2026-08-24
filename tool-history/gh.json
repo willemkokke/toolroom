@@ -10,7 +10,7 @@
    "Windows",
    "macOS"
   ],
-  "extractor": 3,
+  "extractor": 4,
   "surface": {
    "help": "Work seamlessly with GitHub from the command line.",
    "verbs": {
@@ -2533,7 +2533,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "pr.checkout\tworktree"
    ]
@@ -2545,7 +2545,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "api\tallow_escape_sequences"
    ]
@@ -2557,7 +2557,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.94.0": {
    "date": "2026-06-10",
@@ -2566,7 +2566,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "revert": {
     "issue.list\tauthor": {
      "flags": [
@@ -2599,7 +2599,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "issue.create\tblocked_by",
     "issue.create\tblocking",
@@ -2615,7 +2615,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.91.0": {
    "date": "2026-04-22",
@@ -2624,7 +2624,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.90.0": {
    "date": "2026-04-16",
@@ -2633,7 +2633,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.89.0": {
    "date": "2026-03-26",
@@ -2642,7 +2642,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.88.1": {
    "date": "2026-03-12",
@@ -2651,7 +2651,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.88.0": {
    "date": "2026-03-10",
@@ -2660,7 +2660,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   }
  }
 }
