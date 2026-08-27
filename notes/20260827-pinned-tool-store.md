@@ -41,10 +41,24 @@ depend on pydantic.
   `bun-install`, `system-check` (git: use the system one if ≥
   `min_version`, else vendor PortableGit on Windows).
 - **Store** — `<HSE_HOME>/tools/<name>@<version>` (directory existence
-  is the installed marker), sha256-keyed download cache with
-  `HSE_MIRROR` tried first, per-item `O_EXCL` lock with a 600 s
+  is the installed marker), per-item `O_EXCL` lock with a 600 s
   staleness break, atomic promote of a temp build dir, activation
   records nobody reads yet.
+- **Cache** (`cache.py`) — every download lands in
+  `<HSE_HOME>/cache/downloads/<sha256>/<filename>`: content-addressed,
+  so the same bytes dedupe and same-named files never collide, and the
+  filename survives so the extractor can read its suffix. A hit is
+  re-hashed before use; a corrupt entry is evicted, never served.
+  `HSE_MIRROR` (a folder, `file://`, or base URL in the *same* layout)
+  is tried before the origin, and a mirror entry is verified exactly
+  like an origin download. `DownloadCache(offline=True)` turns a miss
+  into an immediate `DownloadError` — but the only caller that sets it
+  is the read-only environment probe; `hse sync` has no offline mode.
+  **There is no prefetch:** the cache only ever holds what *this* host
+  installed, and "populating a mirror is `cp -r`" therefore covers one
+  platform per machine. The `uv-tool`, `uv-python` and `bun-install`
+  kinds bypass the download cache entirely (uv and bun keep their own
+  caches under `cache/uv` and `cache/bun`), with no offline handling.
 - **Surfacing** — `read_delta()` is a ~1 ms offline probe; `emit()`
   renders one PATH prepend plus env for POSIX/pwsh/`$CLAUDE_ENV_FILE`
   /`GITHUB_ENV`; a footman `@pre_tasks` hook repairs PATH and runs the
@@ -91,11 +105,59 @@ All of it under `src/machinery/`, repo-only, importing `footman`.
 | enumerate a forge's releases | — | `releases(driver)` |
 | pick the asset for *another* platform | — (by hand) | host-only |
 | sha256 pin, verify, fail closed | yes | — |
+| content-addressed download cache | yes | by filename, `<prefix>/.cache` |
+| mirror tried before the origin | yes | — |
+| fetch every platform's artifacts, no install | — | — |
+| install offline from the cache | probe only | — |
 | versioned store, lock, atomic promote | yes | flat latest prefix |
 | PATH/env emission per shell | yes | `_on_path` ctx only |
 | drift probe (`env.check`) | yes | — |
 | ships to consumers | as hse-sdk (+pydantic) | repo-only |
 | installs via typed surfaces with receipts | `subprocess` | — |
+
+## Requirement: download to, and install from, a local cache
+
+Added 2026-08-27, same day. Two operations, stated plainly:
+
+- **Download to a cache** — fetch the artifacts a set of specs pins,
+  for *every* platform or a chosen subset, into a local folder, and
+  install nothing. The result is a mirror: carry it to an air-gapped
+  machine, mount it on a share, or hand it to a CI cache.
+- **Install from a cache** — provision with the network switched off.
+  A miss fails closed and names the artifact and the spec that pinned
+  it; it never silently falls through to the origin.
+
+hse's cache design already gives the shape — content-addressed
+layout, the mirror *is* a copied cache, verification identical from
+either — so the port keeps it and the engine grows what is missing:
+
+- `Store(home, mirror=..., offline=...)` — both become first-class
+  constructor arguments; the wheel names no env var, hse maps
+  `HSE_MIRROR` and machinery maps its own.
+- `fetch(specs, *, hosts=ALL_HOSTS, into=cache) -> list[Outcome]` —
+  the prefetch, in the engine and stdlib. Walks every pinned
+  definition for the requested hosts through the same verified
+  `DownloadCache.fetch()`, so the output folder is in cache layout by
+  construction and already verified. Machinery exposes it as
+  `fm tools.fetch [--host ...] [--into DIR]`; hse as `hse tools.fetch`.
+- `offline=True` on the install path, not only the probe: a
+  `DownloadError` names the `<name>@<version>` and the URL that would
+  have satisfied it.
+- **The shelling kinds honour it too.** `uv-tool`/`uv-python` run with
+  uv's offline flag and the store's `UV_CACHE_DIR`; `bun-install`
+  likewise with `BUN_INSTALL_CACHE_DIR` (confirm bun's offline spelling
+  when implementing). Their prefetch is an install into the store's uv
+  and bun cache dirs — those caches are the mirror for these kinds,
+  and `fetch` reports them as such rather than pretending the archive
+  layout covers them. This is the honest limit: uv and bun own their
+  caches; the engine only makes sure they never reach the network
+  when told not to.
+- **Machinery adopts the same cache.** `_provision._download` (cache
+  by filename, no verification) and toolfetch's throwaway downloads
+  move onto the engine's cache: hash after the download, store under
+  that sha256, verify on the next hit. The weekly refresh then keys
+  `actions/cache` on the cache directory and stops re-downloading
+  every release it re-reads.
 
 ## The shape
 
@@ -161,24 +223,33 @@ the pin task takes an explicit repo for the Windows definition — decide
 here.
 
 **Phase 2 — the engine, ported.** `toolroom.store` in the wheel:
-model, store, cache, archive/binary kinds, lock, promote, emit,
-`draft_from_url`. Port hse-sdk's provisioning tests (1183 lines) as
-the acceptance suite, running against toolroom's engine from the hse
-side via the existing dev dependency. Invariants to enforce in
-`test_tools.py`: stdlib-only imports, the `.pyi` parity rule extended
-to the new module, no stdout.
+model, store, cache (content-addressed, mirror-first, `offline`),
+archive/binary kinds, lock, promote, emit, `draft_from_url`, and the
+new `fetch()` prefetch over all hosts. Port hse-sdk's provisioning
+tests (1183 lines) as the acceptance suite, running against
+toolroom's engine from the hse side via the existing dev dependency,
+plus new tests for: a five-host `fetch` into an empty folder equals a
+mirror; an offline install from that folder succeeds; an offline
+install with one artifact removed fails closed naming it. Invariants
+to enforce in `test_tools.py`: stdlib-only imports, the `.pyi` parity
+rule extended to the new module, no stdout.
 
 **Phase 3 — the shelling kinds go through the bridge.** `uv-tool`,
 `uv-python`, `bun-install`, `system-check` rewritten on
-`toolroom.uv`/`toolroom.bun`/`toolroom.git`; conformance under
-`answers()` so the tests never spawn. This is also where the
-`Tool.at()` story gets an API: `store.tool("bun")` returns the typed
-surface bound to the store's binary.
+`toolroom.uv`/`toolroom.bun`/`toolroom.git`, each honouring
+`offline` through the tool's own flag and the store's cache dirs;
+conformance under `answers()` so the tests never spawn, asserting the
+offline argv is what gets handed. This is also where the `Tool.at()`
+story gets an API: `store.tool("bun")` returns the typed surface bound
+to the store's binary.
 
 **Phase 4 — toolroom dogfoods it.** `refresh.yml` provisions uv and
 bun from `specs/` through the store instead of `fm tools.provision
---strict` latest — the gather runners become reproducible. Docs page
-under `docs/`; CHANGELOG entry; minor bump (0.7.0: new public module).
+--strict` latest — the gather runners become reproducible — and
+`_download`/toolfetch move onto the engine's cache with
+`actions/cache` over it, keyed on the specs. `fm tools.fetch` lands
+here with a recorded-HTTP fixture (open question 5). Docs page under
+`docs/`; CHANGELOG entry; minor bump (0.7.0: new public module).
 
 **Phase 5 — hse migrates.** In the hse repo: shim `hse.sdk.provisioning`
 over `toolroom.store`, move the specs' loader to it, drop pydantic,
@@ -201,11 +272,26 @@ toolroom's floor to 0.7. One devkit release moves the fleet.
    hse-devkit concern? Undecided; not blocking phases 1–4.
 4. **Eviction and lock heartbeat.** Both open in hse today; port as-is,
    do not design them in passing.
-5. **Where the five-platform tests run.** `fm tools.pin` downloads
-   five assets; CI should run it against a recorded fixture, not the
-   network. The `answers()` seam covers the `uv`/`bun` calls but not
-   `urllib` — a small recorded-HTTP fixture is needed, and toolfetch
-   would benefit from it too.
+5. **Where the five-platform tests run.** `fm tools.pin` and
+   `fm tools.fetch` download five assets each; CI should run them
+   against a recorded fixture, not the network. The `answers()` seam
+   covers the `uv`/`bun` calls but not `urllib` — a small
+   recorded-HTTP fixture is needed, and toolfetch would benefit from
+   it too. A folder mirror is itself a fixture for the *install*
+   side: offline tests need no HTTP at all.
+6. **Cache location and lifetime.** The engine's cache lives under the
+   store's `home` by default (hse: `cache/downloads`); should
+   `fm tools.fetch --into` be the only way to get one elsewhere, or
+   does `Store` take a separate `cache=` so a shared folder can back
+   several homes? Leaning separate `cache=`, defaulting under `home`.
+   Cache eviction stays out of scope with store eviction (question 4).
+7. **Prefetch for the uv/bun kinds.** "Install into the store's uv/bun
+   cache dirs" only warms the *running* host's cache; a true
+   all-platforms prefetch would need uv's and bun's per-platform
+   artifacts, which neither exposes as plain downloads. Accept that
+   these kinds mirror per host, or pin `uv` and `bun` themselves as
+   `archive` (already the case) and keep the per-host limit only for
+   the tools they install. Leaning accept, documented.
 
 ## Sizing
 
