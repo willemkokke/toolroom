@@ -106,7 +106,9 @@ All of it under `src/machinery/`, repo-only, importing `footman`.
 | pick the asset for *another* platform | — (by hand) | host-only |
 | sha256 pin, verify, fail closed | yes | — |
 | content-addressed download cache | yes | by filename, `<prefix>/.cache` |
-| mirror tried before the origin | yes | — |
+| mirror tried before the origin | one `HSE_MIRROR`, hand-populated | — |
+| a company tier that is kept populated | — | — |
+| one cache shared by several stores | — (under `HSE_HOME`) | — |
 | fetch every platform's artifacts, no install | — | — |
 | install offline from the cache | probe only | — |
 | versioned store, lock, atomic promote | yes | flat latest prefix |
@@ -115,49 +117,99 @@ All of it under `src/machinery/`, repo-only, importing `footman`.
 | ships to consumers | as hse-sdk (+pydantic) | repo-only |
 | installs via typed surfaces with receipts | `subprocess` | — |
 
-## Requirement: download to, and install from, a local cache
+## Requirement: a local cache, and a company cache above it
 
-Added 2026-08-27, same day. Two operations, stated plainly:
+Added 2026-08-27, same day, in two steps. The minimum: one local
+cache per machine, shared by every store on it. Above that: a central
+company cache, so the company's internet link being down does not
+stop a machine provisioning, and so an artifact leaves the internet
+once per company rather than once per machine.
 
-- **Download to a cache** — fetch the artifacts a set of specs pins,
-  for *every* platform or a chosen subset, into a local folder, and
-  install nothing. The result is a mirror: carry it to an air-gapped
-  machine, mount it on a share, or hand it to a CI cache.
-- **Install from a cache** — provision with the network switched off.
-  A miss fails closed and names the artifact and the spec that pinned
-  it; it never silently falls through to the origin.
+### Three tiers, one layout
 
-hse's cache design already gives the shape — content-addressed
-layout, the mirror *is* a copied cache, verification identical from
-either — so the port keeps it and the engine grows what is missing:
+Every artifact is looked up in order:
 
-- `Store(home, mirror=..., offline=...)` — both become first-class
-  constructor arguments; the wheel names no env var, hse maps
-  `HSE_MIRROR` and machinery maps its own.
-- `fetch(specs, *, hosts=ALL_HOSTS, into=cache) -> list[Outcome]` —
-  the prefetch, in the engine and stdlib. Walks every pinned
-  definition for the requested hosts through the same verified
-  `DownloadCache.fetch()`, so the output folder is in cache layout by
-  construction and already verified. Machinery exposes it as
+1. the **local cache** — `<cache>/<sha256>/<filename>`, one per user,
+   shared by every store (`home`) on the machine;
+2. the **company mirrors** — zero or more, each a base URL or a folder
+   in the same layout, tried in order;
+3. the **origin** — the URL in the spec.
+
+Verification is identical at every tier, so a tier is never trusted,
+only consulted; a hit at any tier lands in the local cache. hse's
+cache already has this shape — content-addressed layout, the mirror
+*is* a copied cache — so the port keeps it and makes the tiers
+explicit.
+
+**toolroom knows nothing about how a mirror reaches a machine.** A
+mirror is a string: `https://…` or a path. If a company serves its
+cache off a mounted share, mounting it is the consumer's business —
+hse has mount backends and passes the mounted path in — and toolroom
+neither mounts, probes for, nor names a share. The recommended company
+tier is plain HTTP precisely so nothing needs mounting.
+
+### The two operations
+
+- **Download to a cache** — `fetch(specs, *, hosts=ALL_HOSTS,
+  into=...)`, for every platform or a chosen subset, installing
+  nothing. The output is in cache layout by construction and already
+  verified: it is a mirror. This is how the company tier is populated.
+- **Install from a cache** — `offline=True` means *never the origin*:
+  tiers 1 and 2 only. A LAN mirror still answers when the company's
+  link is down; a fully disconnected machine fails closed after trying
+  its mirrors, naming the `<name>@<version>` and the origin URL that
+  would have satisfied it. It never silently falls through.
+
+### What the engine grows
+
+- `Store(home, *, cache=..., mirrors=(), offline=False)` — all
+  explicit; the engine defaults none of them and names no env var.
+  hse maps `HSE_CACHE` (one per user, independent of `HSE_HOME`) and
+  `HSE_MIRROR` (now a list); machinery maps its own.
+- `fetch(specs, *, hosts, into) -> list[Outcome]` — stdlib, walking
+  every pinned definition for the requested hosts through the same
+  verified `DownloadCache.fetch()`. Machinery exposes it as
   `fm tools.fetch [--host ...] [--into DIR]`; hse as `hse tools.fetch`.
-- `offline=True` on the install path, not only the probe: a
-  `DownloadError` names the `<name>@<version>` and the URL that would
-  have satisfied it.
-- **The shelling kinds honour it too.** `uv-tool`/`uv-python` run with
-  uv's offline flag and the store's `UV_CACHE_DIR`; `bun-install`
-  likewise with `BUN_INSTALL_CACHE_DIR` (confirm bun's offline spelling
-  when implementing). Their prefetch is an install into the store's uv
-  and bun cache dirs — those caches are the mirror for these kinds,
-  and `fetch` reports them as such rather than pretending the archive
-  layout covers them. This is the honest limit: uv and bun own their
-  caches; the engine only makes sure they never reach the network
-  when told not to.
+- **Mirror failure is cheap and reported.** An unreachable mirror is
+  skipped after a short connect timeout (seconds, separate from the
+  transfer timeout) and reported through the progress seam; it never
+  blocks the origin unless `offline`. Ordering makes "company down"
+  the fast case: local → LAN mirror → origin.
+- **The shelling kinds get a company tier of their own kind.**
+  `uv-tool`: a package index — hse already runs devpi with `root/pypi`
+  as a pull-through PyPI cache and `root/hse` based on it; pointing uv
+  there is configuration hse carries today (`PACKAGE_INDEX_URL`), and
+  the engine only passes the env through. `uv-python`: stop shelling
+  `uv python install` for pinned interpreters — python-build-standalone
+  publishes tarballs with sha256 sums, so a managed interpreter becomes
+  an `archive` spec and rides the three tiers like everything else
+  (uv's `UV_PYTHON_INSTALL_MIRROR` is the fallback if that proves
+  awkward). `bun-install`: an npm proxy; hse has none today — open
+  question 7. All three honour `offline` through the tool's own flag
+  and the store's cache dirs (confirm bun's spelling when
+  implementing).
 - **Machinery adopts the same cache.** `_provision._download` (cache
   by filename, no verification) and toolfetch's throwaway downloads
   move onto the engine's cache: hash after the download, store under
   that sha256, verify on the next hit. The weekly refresh then keys
   `actions/cache` on the cache directory and stops re-downloading
   every release it re-reads.
+
+### Populating the company tier: push, not pull-through
+
+A workflow runs `fetch` for all hosts whenever a spec changes on
+`main`, plus a weekly sweep, writing into the mirror's folder. The
+origin is then fetched once per artifact company-wide; a machine
+reaches the origin only in the window between a spec merge and that
+run, and never when `offline`. A pull-through proxy was rejected: the
+layout carries no origin URL, so the client would have to pass it,
+making the proxy an open fetcher to allowlist and operate — and the
+spec merge is already the moment the artifact becomes needed.
+
+What the company *runs* is outside toolroom. For hse: an nginx stack
+on the NAS serving the folder, beside the existing `docs` stack, with
+the fetch workflow on the NAS runner writing the same folder. That
+lives in hse's `infra/`, not here.
 
 ## The shape
 
@@ -173,8 +225,9 @@ edits and `package.schema.json` is published from here. The `uv-tool`,
 instead of `subprocess` — so a reconcile hosted by footman gets capture,
 dry-run and receipts for every install step for free, and the standalone
 path stays UI-silent. Nothing prints; progress goes through the same
-callback seam hse has. `HSE_HOME`/`HSE_MIRROR` become constructor
-arguments (`Store(home, mirror=...)`); the wheel names no env var.
+callback seam hse has. `HSE_HOME`/`HSE_CACHE`/`HSE_MIRROR` become
+constructor arguments (`Store(home, cache=..., mirrors=(...))`); the
+wheel names no env var and knows nothing about shares or mounts.
 
 **2. Pinning is a machinery task, because the forges are.** `fm
 tools.pin <tool> <version>` uses the driver's `Provision`,
@@ -256,6 +309,15 @@ over `toolroom.store`, move the specs' loader to it, drop pydantic,
 point `tools.add-version` at `draft_from_url`, run its own suite. Bump
 toolroom's floor to 0.7. One devkit release moves the fleet.
 
+**Phase 6 — the company tier, in hse.** No toolroom code: a
+`toolcache` stack in hse's `infra/` (nginx over a folder in cache
+layout, the `docs` stack's pattern), a Gitea workflow on the NAS
+runner that runs `hse tools.fetch` for all hosts on spec changes and
+weekly, `HSE_MIRROR` set fleet-wide through the devkit's env cascade,
+`uv-tool` pointed at devpi, managed pythons re-pinned as `archive`
+specs, and the npm proxy from question 7. Listed so the plan is
+complete end to end.
+
 ## Open questions
 
 1. **The module's name.** `toolroom.store` reads well against
@@ -279,19 +341,31 @@ toolroom's floor to 0.7. One devkit release moves the fleet.
    recorded-HTTP fixture is needed, and toolfetch would benefit from
    it too. A folder mirror is itself a fixture for the *install*
    side: offline tests need no HTTP at all.
-6. **Cache location and lifetime.** The engine's cache lives under the
-   store's `home` by default (hse: `cache/downloads`); should
-   `fm tools.fetch --into` be the only way to get one elsewhere, or
-   does `Store` take a separate `cache=` so a shared folder can back
-   several homes? Leaning separate `cache=`, defaulting under `home`.
+6. **Cache location — decided.** `Store(cache=)` is separate from
+   `home`: one per user, shared by every store on the machine. hse
+   moves its default out from under `HSE_HOME` (today a second home
+   means a second cache); the spelling of that default is hse's.
    Cache eviction stays out of scope with store eviction (question 4).
-7. **Prefetch for the uv/bun kinds.** "Install into the store's uv/bun
-   cache dirs" only warms the *running* host's cache; a true
-   all-platforms prefetch would need uv's and bun's per-platform
-   artifacts, which neither exposes as plain downloads. Accept that
-   these kinds mirror per host, or pin `uv` and `bun` themselves as
-   `archive` (already the case) and keep the per-host limit only for
-   the tools they install. Leaning accept, documented.
+7. **An npm proxy for `bun-install`.** The company tier for the node
+   tools needs a registry that caches upstream; devpi does not speak
+   npm and Nexus is legacy. Two options: a verdaccio stack on the NAS
+   (pull-through, small, bun honours the registry setting) — the same
+   pattern as devpi, keeps `bun-install` a real install; or vendoring —
+   `fetch` runs `bun install` per host on CI and stores the resulting
+   `node_modules` as an archive under its sha256, true offline with no
+   service but per-platform optional dependencies to check. Leaning
+   verdaccio. Either way, only cspell and markdownlint-cli2 depend on
+   it; nothing in phases 1–5 waits.
+8. **Reachability of the company tier.** hse's NAS sits behind a
+   reverse proxy that already exposes devpi publicly. Whether the tool
+   cache is exposed read-only the same way — so toolroom's GitHub-hosted
+   refresh and remote workers could use it — or stays on the LAN is an
+   hse infra call. toolroom's CI is fine either way through
+   `actions/cache`; and a public mirror is no trust question, since
+   every tier is verified.
+9. **Spelling a mirror list.** The engine takes a sequence. Whether
+   hse's `HSE_MIRROR` becomes `os.pathsep`-separated or numbered is
+   the env cascade's decision, not the engine's.
 
 ## Sizing
 
@@ -299,4 +373,5 @@ hse's engine is 2315 lines with 1183 lines of tests; the stdlib port
 loses the pydantic scaffolding and gains the bridge-based kinds, so
 expect roughly the same. Phase 1 is a few hundred lines on top of
 `_provision.py`. Phases 1 and 2 are independent and could run in
-parallel; 3 needs 2; 4 needs 1 and 3; 5 needs a release.
+parallel; 3 needs 2; 4 needs 1 and 3; 5 needs a release; 6 is hse
+infrastructure and can start as soon as 5 gives it `tools.fetch`.
