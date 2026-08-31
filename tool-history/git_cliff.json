@@ -10,7 +10,7 @@
    "Windows",
    "macOS"
   ],
-  "extractor": 3,
+  "extractor": 4,
   "surface": {
    "help": "A highly customizable changelog generator ⛰️",
    "verbs": {
@@ -483,7 +483,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.11.0": {
    "date": "2025-12-14",
@@ -492,7 +492,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\toffline",
     "\tskip_tags"
@@ -505,7 +505,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tazure_devops_repo",
     "\tazure_devops_token"
@@ -518,7 +518,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.9.1": {
    "date": "2025-06-03",
@@ -527,7 +527,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.8.0": {
    "date": "2025-01-24",
@@ -536,7 +536,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tconfig_url"
    ]
@@ -548,7 +548,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tuse_native_tls"
    ]
@@ -560,7 +560,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.6.0": {
    "date": "2024-09-22",
@@ -569,7 +569,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   }
  }
 }

@@ -10,7 +10,7 @@
    "Windows",
    "macOS"
   ],
-  "extractor": 3,
+  "extractor": 4,
   "surface": {
    "help": "",
    "verbs": {
@@ -84,7 +84,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.23.0": {
    "date": "2026-07-01",
@@ -93,7 +93,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.22.1": {
    "date": "2026-04-22",
@@ -102,7 +102,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.22.0": {
    "date": "2026-03-22",
@@ -111,7 +111,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.21.0": {
    "date": "2026-02-15",
@@ -120,7 +120,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tconfigPointer"
    ]
@@ -132,7 +132,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.19.1": {
    "date": "2025-11-22",
@@ -141,7 +141,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.19.0": {
    "date": "2025-11-13",
@@ -150,7 +150,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.18.1": {
    "date": "2025-05-15",
@@ -159,7 +159,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tformat"
    ]

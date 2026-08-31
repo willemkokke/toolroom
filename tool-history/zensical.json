@@ -3,14 +3,14 @@
  "tool": "zensical",
  "observed_from": "0.0.41",
  "base": {
-  "version": "0.0.56",
-  "date": "2026-08-18",
+  "version": "0.0.57",
+  "date": "2026-08-21",
   "platforms": [
    "Linux",
    "Windows",
    "macOS"
   ],
-  "extractor": 3,
+  "extractor": 4,
   "surface": {
    "help": "Zensical - A modern static site generator.",
    "verbs": {
@@ -125,6 +125,15 @@
   }
  },
  "deltas": {
+  "0.0.56": {
+   "date": "2026-08-18",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
   "0.0.55": {
    "date": "2026-08-16",
    "platforms": [
@@ -132,7 +141,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.0.54": {
    "date": "2026-08-13",
@@ -141,7 +150,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.0.53": {
    "date": "2026-08-04",
@@ -150,7 +159,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.0.52": {
    "date": "2026-07-30",
@@ -159,7 +168,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.0.51": {
    "date": "2026-07-29",
@@ -168,7 +177,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.0.50": {
    "date": "2026-07-09",
@@ -177,7 +186,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.0.48": {
    "date": "2026-07-09",
@@ -186,7 +195,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.0.47": {
    "date": "2026-07-05",
@@ -195,7 +204,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.0.46": {
    "date": "2026-06-21",
@@ -204,7 +213,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.0.45": {
    "date": "2026-06-09",
@@ -213,7 +222,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.0.44": {
    "date": "2026-06-04",
@@ -222,7 +231,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.0.43": {
    "date": "2026-05-19",
@@ -231,7 +240,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.0.42": {
    "date": "2026-05-15",
@@ -240,7 +249,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.0.41": {
    "date": "2026-05-09",
@@ -249,7 +258,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   }
  }
 }

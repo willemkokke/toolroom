@@ -7,6 +7,8 @@ breaking changes.
 
 ## [Unreleased]
 
+## [0.6.2] — 2026-08-31
+
 ### Added
 
 - **An answer canned but never served warns.** A canned prefix that
@@ -17,6 +19,11 @@ breaking changes.
   meant to inject. Blocks that exit on an exception stay quiet — they
   already failed loudly — and the category filters or escalates like
   any warning.
+
+### Changed
+
+- **claude 2.1.251** adds `--restricted`, over 2 releases. It also rewords 3 descriptions.
+- **coverage 7.16.0** rewords 1 description. It also restates its own description.
 
 ## [0.6.1] — 2026-08-21
 
@@ -337,7 +344,8 @@ breaking changes.
 - Name reservation on PyPI: an empty typed module and the
   trusted-publishing release workflow. Nothing importable of substance.
 
-[Unreleased]: https://github.com/willemkokke/toolroom/compare/v0.6.1...HEAD
+[Unreleased]: https://github.com/willemkokke/toolroom/compare/v0.6.2...HEAD
+[0.6.2]: https://github.com/willemkokke/toolroom/compare/v0.6.1...v0.6.2
 [0.6.1]: https://github.com/willemkokke/toolroom/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/willemkokke/toolroom/compare/v0.5.3...v0.6.0
 [0.5.3]: https://github.com/willemkokke/toolroom/compare/v0.5.2...v0.5.3

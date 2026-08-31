@@ -10,7 +10,7 @@
    "Windows",
    "macOS"
   ],
-  "extractor": 3,
+  "extractor": 4,
   "surface": {
    "help": "Bun is a fast JavaScript runtime, package manager, bundler, and test runner.",
    "verbs": {
@@ -4083,7 +4083,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tdefine",
     "\tdisable_warning",
@@ -4224,7 +4224,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\texperimental_http2_fetch",
     "\texperimental_http3_fetch",
@@ -4242,7 +4242,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "test\tchanged",
     "test\tisolate",
@@ -4291,7 +4291,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "1.3.10": {
    "date": "2026-02-26",
@@ -4300,7 +4300,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tcron_period",
     "\tcron_title",
@@ -4318,7 +4318,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "test\tretry"
    ]
@@ -4330,7 +4330,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tcpu_prof_interval",
     "\tno_exit_on_error",
@@ -4349,7 +4349,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "build\tmetafile_md"
    ]
@@ -4361,7 +4361,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tcpu_prof_md",
     "\theap_prof",
@@ -4382,7 +4382,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "build\tcompile_executable_path",
     "build\tmetafile"

@@ -9,7 +9,7 @@
    "Linux",
    "macOS"
   ],
-  "extractor": 3,
+  "extractor": 4,
   "surface": {
    "help": "OpenSSH remote login client",
    "verbs": {
@@ -471,7 +471,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tZ"
    ]
@@ -482,7 +482,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "10.2p1": {
    "date": "2025-10-10",
@@ -490,7 +490,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "10.1p1": {
    "date": "2025-10-05",
@@ -498,7 +498,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "10.0p2": {
    "date": "2025-04-09",
@@ -506,7 +506,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "10.0p1": {
    "date": "2025-04-09",
@@ -514,7 +514,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "9.9p2": {
    "date": "2025-02-18",
@@ -522,7 +522,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "9.9p1": {
    "date": "2024-09-19",
@@ -530,7 +530,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "9.8p1": {
    "date": "2024-07-01",
@@ -538,7 +538,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "9.7p1": {
    "date": "2024-03-11",
@@ -546,7 +546,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "9.6p1": {
    "date": "2023-12-18",
@@ -554,7 +554,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "9.5p1": {
    "date": "2023-10-04",
@@ -562,7 +562,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "verbs": {
     "": {
      "positional": "required",
@@ -576,7 +576,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "9.3p2": {
    "date": "2023-07-19",
@@ -584,7 +584,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tP"
    ],
@@ -617,7 +617,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "9.2p1": {
    "date": "2023-02-02",
@@ -625,7 +625,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "9.1p1": {
    "date": "2022-10-03",
@@ -633,7 +633,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "9.0p1": {
    "date": "2022-04-07",
@@ -641,7 +641,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "8.9p1": {
    "date": "2022-02-23",
@@ -649,7 +649,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "8.8p1": {
    "date": "2021-09-26",
@@ -657,7 +657,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "8.7p1": {
    "date": "2021-08-19",
@@ -665,7 +665,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "8.6p1": {
    "date": "2021-04-18",
@@ -673,7 +673,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "revert": {
     "\tQ": {
      "flags": [
@@ -693,7 +693,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "8.4p1": {
    "date": "2020-09-27",
@@ -701,7 +701,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "8.3p1": {
    "date": "2020-05-26",
@@ -709,7 +709,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "8.2p1": {
    "date": "2020-02-13",
@@ -717,7 +717,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "8.1p1": {
    "date": "2019-10-08",
@@ -725,7 +725,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "revert": {
     "\tA": {
      "flags": [
@@ -761,7 +761,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "7.9p1": {
    "date": "2018-10-18",
@@ -769,7 +769,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "revert": {
     "\tI": {
      "flags": [
@@ -789,7 +789,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "7.7p1": {
    "date": "2018-04-02",
@@ -797,7 +797,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "7.6p1": {
    "date": "2017-10-03",
@@ -805,7 +805,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tB"
    ],
@@ -834,7 +834,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "revert": {
     "\tR": {
      "flags": [
@@ -854,7 +854,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "7.3p1": {
    "date": "2016-08-01",
@@ -862,7 +862,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "7.2p2": {
    "date": "2016-03-10",
@@ -870,7 +870,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tJ"
    ]
@@ -881,7 +881,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "7.1p2": {
    "date": "2016-01-14",
@@ -889,7 +889,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "revert": {
     "\tQ": {
      "flags": [
@@ -919,7 +919,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "7.0p1": {
    "date": "2015-08-11",
@@ -927,7 +927,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "6.9p1": {
    "date": "2015-06-30",
@@ -935,7 +935,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "revert": {
     "\tL": {
      "flags": [
@@ -965,7 +965,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "revert": {
     "\tT": {
      "flags": [
@@ -995,7 +995,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tG"
    ]
@@ -1006,7 +1006,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "revert": {
     "\tC": {
      "flags": [
@@ -1026,7 +1026,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "6.4p1": {
    "date": "2013-11-07",
@@ -1034,7 +1034,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "revert": {
     "\tQ": {
      "flags": [
@@ -1054,7 +1054,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "6.2p2": {
    "date": "2013-05-15",
@@ -1062,7 +1062,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tE",
     "\tQ"
@@ -1074,7 +1074,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "6.1p1": {
    "date": "2012-08-28",
@@ -1082,7 +1082,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "6.0p1": {
    "date": "2012-04-21",
@@ -1090,7 +1090,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "5.9p1": {
    "date": "2011-09-06",
@@ -1098,7 +1098,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "5.8p2": {
    "date": "2011-05-04",
@@ -1106,7 +1106,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "5.8p1": {
    "date": "2011-02-03",
@@ -1114,7 +1114,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "5.7p1": {
    "date": "2011-01-23",
@@ -1122,7 +1122,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "5.6p1": {
    "date": "2010-08-23",
@@ -1130,7 +1130,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "revert": {
     "\ti": {
      "flags": [
@@ -1150,7 +1150,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "revert": {
     "\tS": {
      "flags": [
@@ -1170,7 +1170,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "revert": {
     "\tS": {
      "flags": [
@@ -1190,7 +1190,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tW"
    ],
@@ -1213,7 +1213,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "5.1p1": {
    "date": "2008-07-21",
@@ -1221,7 +1221,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\ty"
    ]
@@ -1232,7 +1232,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "4.9p1": {
    "date": "2008-03-27",
@@ -1240,7 +1240,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "4.7p1": {
    "date": "2007-09-04",
@@ -1248,7 +1248,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "4.6p1": {
    "date": "2007-03-07",
@@ -1256,7 +1256,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tK"
    ]
@@ -1267,7 +1267,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "4.4p1": {
    "date": "2006-09-27",
@@ -1275,7 +1275,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "4.3p2": {
    "date": "2006-02-10",
@@ -1283,7 +1283,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "revert": {
     "\tw": {
      "flags": [
@@ -1303,7 +1303,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "4.2p1": {
    "date": "2005-09-01",
@@ -1311,7 +1311,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tw"
    ],
@@ -1364,7 +1364,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "revert": {
     "\tb": {
      "flags": [
@@ -1384,7 +1384,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "3.9p1": {
    "date": "2004-08-17",
@@ -1392,7 +1392,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tO"
    ]
@@ -1403,7 +1403,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tM",
     "\tS"
@@ -1427,7 +1427,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tY"
    ],
@@ -1470,7 +1470,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tV"
    ],
@@ -1493,7 +1493,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "3.4p1": {
    "date": "2002-09-17",
@@ -1501,7 +1501,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "add": {
     "\tP": {
      "flags": [
@@ -1521,7 +1521,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "3.1p1": {
    "date": "2002-09-17",
@@ -1529,7 +1529,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "3.0p1": {
    "date": "2002-09-17",
@@ -1537,7 +1537,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "revert": {
     "\ti": {
      "flags": [
@@ -1557,7 +1557,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tD",
     "\tF",
@@ -1583,7 +1583,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   }
  }
 }
