@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "tool": "git",
- "observed_from": "2.49.1",
+ "observed_from": "2.44.3",
  "base": {
   "version": "2.55.0",
   "date": "2026-07-29",
@@ -9,7 +9,7 @@
    "Linux",
    "macOS"
   ],
-  "extractor": 3,
+  "extractor": 4,
   "surface": {
    "help": "the stupid content tracker",
    "verbs": {
@@ -7435,7 +7435,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "fetch\tnegotiation_include",
     "fetch\tnegotiation_restrict",
@@ -7518,7 +7518,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "clone\tno_reject_shallow",
     "fetch\tfilter",
@@ -7620,7 +7620,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "revert": {
     "commit\tnull": {
      "flags": [
@@ -7767,7 +7767,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "clone\tremote_submodules",
     "clone\tshallow_submodules",
@@ -7986,7 +7986,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.51.0": {
    "date": "2025-08-18",
@@ -7994,7 +7994,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.50.1": {
    "date": "2025-07-08",
@@ -8002,7 +8002,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "add\tinter_hunk_context",
     "add\tunified",
@@ -8162,7 +8162,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.49.1": {
    "date": "2025-07-08",
@@ -8170,7 +8170,7 @@
     "Linux",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "add": {
     "switch\tno_track": {
      "flags": [
@@ -8308,6 +8308,695 @@
      "choices": []
     }
    }
+  },
+  "2.49.0": {
+   "date": "2025-03-14",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.48.2": {
+   "date": "2025-07-08",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "clone\trevision"
+   ],
+   "add": {
+    "clone\tno_tags": {
+     "flags": [
+      "--no-tags"
+     ],
+     "negation": "",
+     "help": "Don't clone any tags, and set remote.<remote>.tagOpt=--no-tags in the config, ensuring that future git pull and git fetch operations won't follow any tags",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    }
+   },
+   "revert": {
+    "commit\tall": {
+     "flags": [
+      "--all",
+      "-a"
+     ],
+     "negation": "",
+     "help": "Tell the command to automatically stage files that have been modified and deleted, but new files you have not told Git about are not affected",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    },
+    "commit\tallow_empty_message": {
+     "flags": [
+      "--allow-empty-message"
+     ],
+     "negation": "",
+     "help": "Like --allow-empty this command is primarily for use by foreign SCM interface scripts",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    },
+    "commit\tcleanup": {
+     "flags": [
+      "--cleanup"
+     ],
+     "negation": "",
+     "help": "This option determines how the supplied commit message should be cleaned up before committing",
+     "type": "str",
+     "default": null,
+     "choices": []
+    },
+    "commit\tedit": {
+     "flags": [
+      "--edit",
+      "-e"
+     ],
+     "negation": "--no-edit",
+     "help": "The message taken from file with -F, command line with -m, and from commit object with -C are usually used as the commit log message unmodified",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    },
+    "commit\tfile": {
+     "flags": [
+      "--file",
+      "-F"
+     ],
+     "negation": "",
+     "help": "Take the commit message from the given file",
+     "type": "str",
+     "default": null,
+     "choices": []
+    },
+    "commit\tmessage": {
+     "flags": [
+      "--message",
+      "-m"
+     ],
+     "negation": "",
+     "help": "Use the given <msg> as the commit message",
+     "type": "str",
+     "default": null,
+     "choices": []
+    },
+    "commit\tpathspec_from_file": {
+     "flags": [
+      "--pathspec-from-file"
+     ],
+     "negation": "",
+     "help": "Pathspec is passed in <file> instead of commandline args",
+     "type": "str",
+     "default": null,
+     "choices": []
+    },
+    "commit\treuse_message": {
+     "flags": [
+      "--reuse-message",
+      "-C"
+     ],
+     "negation": "",
+     "help": "Take an existing commit object, and reuse the log message and the authorship information (including the timestamp) when creating the commit",
+     "type": "str",
+     "default": null,
+     "choices": []
+    },
+    "commit\tsquash": {
+     "flags": [
+      "--squash"
+     ],
+     "negation": "",
+     "help": "Construct a commit message for use with rebase --autosquash",
+     "type": "list[str]",
+     "default": null,
+     "choices": []
+    },
+    "commit\ttemplate": {
+     "flags": [
+      "--template",
+      "-t"
+     ],
+     "negation": "",
+     "help": "When editing the commit message, start the editor with the contents in the given file",
+     "type": "list[str]",
+     "default": null,
+     "choices": []
+    },
+    "commit\tverify": {
+     "flags": [
+      "--verify",
+      "-n"
+     ],
+     "negation": "--no-verify",
+     "help": "By default, the pre-commit and commit-msg hooks are run",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    },
+    "restore\toverlay": {
+     "flags": [
+      "--no-overlay",
+      "--overlay"
+     ],
+     "negation": "",
+     "help": "In overlay mode, the command never removes files when restoring",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    }
+   }
+  },
+  "2.48.1": {
+   "date": "2025-01-14",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.48.0": {
+   "date": "2025-01-10",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.47.3": {
+   "date": "2025-07-08",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "extractor": 4,
+   "revert": {
+    "diff\tS": {
+     "flags": [
+      "-S"
+     ],
+     "negation": "",
+     "help": "Look for differences that change the number of occurrences of the specified string (i.e",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    },
+    "diff\tbase": {
+     "flags": [
+      "--theirs",
+      "--base",
+      "--ours",
+      "-1",
+      "-2",
+      "-3"
+     ],
+     "negation": "",
+     "help": "Compare the working tree with the \"base\" version (stage #1), \"our branch\" (stage #2) or \"their branch\" (stage #3)",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    },
+    "diff\tcompact_summary": {
+     "flags": [
+      "--compact-summary"
+     ],
+     "negation": "",
+     "help": "Output a condensed summary of extended header information such as file creations or deletions (\"new\" or \"gone\", optionally \"+l\" if it's a symlink) and mode changes (\"+x\" or \"-x\" for adding or removing executable bit respectively) in diffstat",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    },
+    "diff\tdirstat_by_file": {
+     "flags": [
+      "--dirstat-by-file"
+     ],
+     "negation": "",
+     "help": "Synonym for --dirstat=files,<param1>,<param2>",
+     "type": "optvalue",
+     "default": null,
+     "choices": []
+    },
+    "diff\tdst_prefix": {
+     "flags": [
+      "--dst-prefix"
+     ],
+     "negation": "",
+     "help": "Show the given destination prefix instead of \"b/\"",
+     "type": "str",
+     "default": null,
+     "choices": []
+    },
+    "diff\tinter_hunk_context": {
+     "flags": [
+      "--inter-hunk-context"
+     ],
+     "negation": "",
+     "help": "Show the context between diff hunks, up to the specified number of lines, thereby fusing hunks that are close to each other",
+     "type": "str",
+     "default": null,
+     "choices": []
+    },
+    "diff\tita_invisible_in_index": {
+     "flags": [
+      "--ita-invisible-in-index"
+     ],
+     "negation": "",
+     "help": "By default entries added by \"git add -N\" appear as an existing empty file in \"git diff\" and a new file in \"git diff --cached\"",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    },
+    "diff\tline_prefix": {
+     "flags": [
+      "--line-prefix"
+     ],
+     "negation": "",
+     "help": "Prepend an additional prefix to every line of output",
+     "type": "str",
+     "default": null,
+     "choices": []
+    },
+    "diff\tsrc_prefix": {
+     "flags": [
+      "--src-prefix"
+     ],
+     "negation": "",
+     "help": "Show the given source prefix instead of \"a/\"",
+     "type": "str",
+     "default": null,
+     "choices": []
+    },
+    "diff\tword_diff": {
+     "flags": [
+      "--word-diff"
+     ],
+     "negation": "",
+     "help": "Show a word diff, using the <mode> to delimit changed words",
+     "type": "optvalue",
+     "default": null,
+     "choices": []
+    },
+    "log\tS": {
+     "flags": [
+      "-S"
+     ],
+     "negation": "",
+     "help": "Look for differences that change the number of occurrences of the specified string (i.e",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    },
+    "log\tcombined_all_paths": {
+     "flags": [
+      "--combined-all-paths"
+     ],
+     "negation": "",
+     "help": "This flag causes combined diffs (used for merge commits) to list the name of the file from all parents",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    },
+    "log\tcompact_summary": {
+     "flags": [
+      "--compact-summary"
+     ],
+     "negation": "",
+     "help": "Output a condensed summary of extended header information such as file creations or deletions (\"new\" or \"gone\", optionally \"+l\" if it's a symlink) and mode changes (\"+x\" or \"-x\" for adding or removing executable bit respectively) in diffstat",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    },
+    "log\tdirstat_by_file": {
+     "flags": [
+      "--dirstat-by-file"
+     ],
+     "negation": "",
+     "help": "Synonym for --dirstat=files,<param1>,<param2>",
+     "type": "optvalue",
+     "default": null,
+     "choices": []
+    },
+    "log\tdst_prefix": {
+     "flags": [
+      "--dst-prefix"
+     ],
+     "negation": "",
+     "help": "Show the given destination prefix instead of \"b/\"",
+     "type": "str",
+     "default": null,
+     "choices": []
+    },
+    "log\tinter_hunk_context": {
+     "flags": [
+      "--inter-hunk-context"
+     ],
+     "negation": "",
+     "help": "Show the context between diff hunks, up to the specified number of lines, thereby fusing hunks that are close to each other",
+     "type": "str",
+     "default": null,
+     "choices": []
+    },
+    "log\tita_invisible_in_index": {
+     "flags": [
+      "--ita-invisible-in-index"
+     ],
+     "negation": "",
+     "help": "By default entries added by \"git add -N\" appear as an existing empty file in \"git diff\" and a new file in \"git diff --cached\"",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    },
+    "log\tline_prefix": {
+     "flags": [
+      "--line-prefix"
+     ],
+     "negation": "",
+     "help": "Prepend an additional prefix to every line of output",
+     "type": "str",
+     "default": null,
+     "choices": []
+    },
+    "log\tsrc_prefix": {
+     "flags": [
+      "--src-prefix"
+     ],
+     "negation": "",
+     "help": "Show the given source prefix instead of \"a/\"",
+     "type": "str",
+     "default": null,
+     "choices": []
+    },
+    "log\tword_diff": {
+     "flags": [
+      "--word-diff"
+     ],
+     "negation": "",
+     "help": "Show a word diff, using the <mode> to delimit changed words",
+     "type": "optvalue",
+     "default": null,
+     "choices": []
+    }
+   }
+  },
+  "2.47.2": {
+   "date": "2025-01-14",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.47.1": {
+   "date": "2024-11-25",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.47.0": {
+   "date": "2024-10-07",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "extractor": 4,
+   "revert": {
+    "checkout\tignore_other_worktrees": {
+     "flags": [
+      "--ignore-other-worktrees"
+     ],
+     "negation": "",
+     "help": "git checkout refuses when the wanted ref is already checked out by another worktree",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    }
+   }
+  },
+  "2.46.4": {
+   "date": "2025-07-08",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.46.3": {
+   "date": "2025-01-14",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.46.2": {
+   "date": "2024-09-23",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.46.1": {
+   "date": "2024-09-14",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.46.0": {
+   "date": "2024-07-29",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.45.4": {
+   "date": "2025-07-08",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "\tno_advice",
+    "tag\ttrailer"
+   ],
+   "verbs": {
+    "clone": {
+     "lead": "single_branch"
+    }
+   }
+  },
+  "2.45.3": {
+   "date": "2025-01-14",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.45.2": {
+   "date": "2024-05-31",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "extractor": 4,
+   "revert": {
+    "diff\tname_only": {
+     "flags": [
+      "--name-only"
+     ],
+     "negation": "",
+     "help": "Show only names of changed files",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    },
+    "diff\tname_status": {
+     "flags": [
+      "--name-status"
+     ],
+     "negation": "",
+     "help": "Show only names and status of changed files",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    },
+    "log\tname_only": {
+     "flags": [
+      "--name-only"
+     ],
+     "negation": "",
+     "help": "Show only names of changed files",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    },
+    "log\tname_status": {
+     "flags": [
+      "--name-status"
+     ],
+     "negation": "",
+     "help": "Show only names and status of changed files",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    }
+   },
+   "verbs": {
+    "clone": {
+     "lead": "repository"
+    }
+   }
+  },
+  "2.45.1": {
+   "date": "2024-05-14",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.45.0": {
+   "date": "2024-04-29",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.44.4": {
+   "date": "2025-07-08",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "\tno_lazy_fetch",
+    "rev_parse\toutput_object_format"
+   ],
+   "revert": {
+    "clone\trecurse_submodules": {
+     "flags": [
+      "--recurse-submodules"
+     ],
+     "negation": "",
+     "help": "After the clone is created, initialize and clone submodules within based on the provided pathspec",
+     "type": "optvalue",
+     "default": null,
+     "choices": []
+    },
+    "clone\tref_format": {
+     "flags": [
+      "--ref-format"
+     ],
+     "negation": "",
+     "help": "Specify the given ref storage format for the repository",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    },
+    "clone\treference": {
+     "flags": [
+      "--reference",
+      "-if-able"
+     ],
+     "negation": "",
+     "help": "If the reference repository is on the local machine, automatically setup .git/objects/info/alternates to obtain objects from the reference repository",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    },
+    "init\tinitial_branch": {
+     "flags": [
+      "--initial-branch",
+      "-b"
+     ],
+     "negation": "",
+     "help": "Use the specified name for the initial branch in the newly created repository",
+     "type": "str",
+     "default": null,
+     "choices": []
+    },
+    "init\tobject_format": {
+     "flags": [
+      "--object-format"
+     ],
+     "negation": "",
+     "help": "Specify the given object format (hash algorithm) for the repository",
+     "type": "str",
+     "default": null,
+     "choices": []
+    },
+    "init\tref_format": {
+     "flags": [
+      "--ref-format"
+     ],
+     "negation": "",
+     "help": "Specify the given ref storage format for the repository",
+     "type": "str",
+     "default": null,
+     "choices": []
+    },
+    "log\tmerge": {
+     "flags": [
+      "--merge"
+     ],
+     "negation": "",
+     "help": "After a failed merge, show refs that touch files having a conflict and don't exist on all heads to merge",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    },
+    "rev_parse\texclude_hidden": {
+     "flags": [
+      "--exclude-hidden"
+     ],
+     "negation": "",
+     "help": "Do not include refs that would be hidden by git-fetch, git-receive-pack or git-upload-pack by consulting the appropriate fetch.hideRefs, receive.hideRefs or uploadpack.hideRefs configuration along with transfer.hideRefs (see git-config(1))",
+     "type": "str",
+     "default": null,
+     "choices": []
+    },
+    "rev_parse\tglob": {
+     "flags": [
+      "--glob"
+     ],
+     "negation": "",
+     "help": "Show all refs matching the shell glob pattern pattern",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    },
+    "rev_parse\tuntil": {
+     "flags": [
+      "--before",
+      "--until"
+     ],
+     "negation": "",
+     "help": "Parse the date string, and output the corresponding --min-age= parameter for git rev-list",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    }
+   }
+  },
+  "2.44.3": {
+   "date": "2025-01-14",
+   "platforms": [
+    "Linux",
+    "macOS"
+   ],
+   "extractor": 4
   }
  }
 }

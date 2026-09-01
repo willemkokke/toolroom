@@ -73,7 +73,7 @@ class Bun(ToolBase[_R]):
                 catalog: Add the resolved version to the root package.json catalog and depend on it as "catalog:" (use --catalog=NAME for a named catalog). Added in 1.4.0.
                 concurrent_scripts: Maximum number of concurrent jobs for lifecycle scripts. Defaults to `2x CPU cores`.
                 config: Specify path to config file (bunfig.toml).
-                cpu: Override CPU architecture for optional dependencies (e.g., x64, arm64, * for all).
+                cpu: Override CPU architecture for optional dependencies (e.g., x64, arm64, * for all). Added in 1.2.23.
                 cwd: Set a specific cwd.
                 dev: Add dependency to "devDependencies".
                 dry_run: Perform a dry run without making changes.
@@ -83,9 +83,9 @@ class Bun(ToolBase[_R]):
                 frozen_lockfile: Disallow changes to lockfile.
                 global_: Install globally.
                 ignore_scripts: Skip lifecycle scripts in the project's package.json (dependency scripts are never run).
-                linker: Linker strategy (one of "isolated" or "hoisted").
+                linker: Linker strategy (one of "isolated" or "hoisted"). Added in 1.2.19.
                 lockfile_only: Generate a lockfile without installing dependencies.
-                minimum_release_age: Only install packages published at least N seconds ago (security feature).
+                minimum_release_age: Only install packages published at least N seconds ago (security feature). Added in 1.3.0.
                 network_concurrency: Maximum number of concurrent network requests. Defaults to `48`.
                 no_cache: Ignore manifest cache entirely.
                 no_progress: Disable the progress bar.
@@ -94,10 +94,10 @@ class Bun(ToolBase[_R]):
                 omit: Exclude 'dev', 'optional', or 'peer' dependencies from install.
                 only_missing: Only add dependencies to package.json if they are not already present.
                 optional: Add dependency to "optionalDependencies".
-                os: Override operating system for optional dependencies (e.g., linux, darwin, * for all).
+                os: Override operating system for optional dependencies (e.g., linux, darwin, * for all). Added in 1.2.23.
                 peer: Add dependency to "peerDependencies".
                 production: Don't install devDependencies.
-                quiet: Only show tarball name when packing.
+                quiet: Only show tarball name when packing. Added in 1.2.19.
                 registry: Use a specific registry by default, overriding .npmrc, bunfig.toml and environment variables.
                 save: Save to package.json (true by default). `save=off` emits `--no-save`.
                 save_text_lockfile: Save a text-based lockfile.
@@ -182,11 +182,11 @@ class Bun(ToolBase[_R]):
                 bytecode: Use a bytecode cache.
                 chunk_naming: Customize chunk filenames.
                 compile: Generate a standalone Bun executable containing your bundled code.
-                compile_autoload_bunfig: Enable autoloading of bunfig.toml in standalone executable. Defaults on — `compile_autoload_bunfig=off` emits `--no-compile-autoload-bunfig`.
-                compile_autoload_dotenv: Enable autoloading of .env files in standalone executable. Defaults on — `compile_autoload_dotenv=off` emits `--no-compile-autoload-dotenv`.
-                compile_autoload_package_json: Enable autoloading of package.json at runtime in standalone executable. `compile_autoload_package_json=off` emits `--no-compile-autoload-package-json`.
-                compile_autoload_tsconfig: Enable autoloading of tsconfig.json at runtime in standalone executable. `compile_autoload_tsconfig=off` emits `--no-compile-autoload-tsconfig`.
-                compile_exec_argv: Prepend arguments to the standalone executable's execArgv.
+                compile_autoload_bunfig: Enable autoloading of bunfig.toml in standalone executable. Defaults on — `compile_autoload_bunfig=off` emits `--no-compile-autoload-bunfig`. Added in 1.3.3.
+                compile_autoload_dotenv: Enable autoloading of .env files in standalone executable. Defaults on — `compile_autoload_dotenv=off` emits `--no-compile-autoload-dotenv`. Added in 1.3.3.
+                compile_autoload_package_json: Enable autoloading of package.json at runtime in standalone executable. `compile_autoload_package_json=off` emits `--no-compile-autoload-package-json`. Added in 1.3.4.
+                compile_autoload_tsconfig: Enable autoloading of tsconfig.json at runtime in standalone executable. `compile_autoload_tsconfig=off` emits `--no-compile-autoload-tsconfig`. Added in 1.3.4.
+                compile_exec_argv: Prepend arguments to the standalone executable's execArgv. Added in 1.2.21.
                 compile_executable_path: Path to a Bun executable to use for cross-compilation instead of downloading. Added in 1.3.6.
                 conditions: Pass custom conditions to resolve.
                 css_chunking: Chunk CSS files together to reduce duplicated CSS loaded in a browser.
@@ -196,7 +196,7 @@ class Bun(ToolBase[_R]):
                 external: Exclude module from transpilation (can use * wildcards).
                 footer: Add a footer to the bundled output such as // built with bun!.
                 format: Specifies the module format to build to.
-                keep_names: Preserve original function and class names when minifying.
+                keep_names: Preserve original function and class names when minifying. Added in 1.2.22.
                 metafile: Write a JSON file with metadata about the build. Added in 1.3.6.
                 metafile_md: Write a markdown file with a visualization of the module graph (LLM-friendly). Added in 1.3.8.
                 minify: Enable all minification flags.
@@ -219,13 +219,13 @@ class Bun(ToolBase[_R]):
                 splitting: Enable code splitting.
                 target: The intended execution environment for the bundle.
                 watch: Automatically restart the process on file change.
-                windows_copyright: When using --compile targeting Windows, set the executable copyright.
-                windows_description: When using --compile targeting Windows, set the executable description.
+                windows_copyright: When using --compile targeting Windows, set the executable copyright. Added in 1.2.21.
+                windows_description: When using --compile targeting Windows, set the executable description. Added in 1.2.21.
                 windows_hide_console: When using --compile targeting Windows, prevent a Command prompt from opening alongside the executable.
                 windows_icon: When using --compile targeting Windows, assign an executable icon.
-                windows_publisher: When using --compile targeting Windows, set the executable company name.
-                windows_title: When using --compile targeting Windows, set the executable product name.
-                windows_version: When using --compile targeting Windows, set the executable version (e.g.
+                windows_publisher: When using --compile targeting Windows, set the executable company name. Added in 1.2.21.
+                windows_title: When using --compile targeting Windows, set the executable product name. Added in 1.2.21.
+                windows_version: When using --compile targeting Windows, set the executable version (e.g. Added in 1.2.21.
             """
             ...
         @property
@@ -289,7 +289,7 @@ class Bun(ToolBase[_R]):
                 catalog: Add the resolved version to the root package.json catalog and depend on it as "catalog:" (use --catalog=NAME for a named catalog). Added in 1.4.0.
                 concurrent_scripts: Maximum number of concurrent jobs for lifecycle scripts. Defaults to `2x CPU cores`.
                 config: Specify path to config file (bunfig.toml).
-                cpu: Override CPU architecture for optional dependencies (e.g., x64, arm64, * for all).
+                cpu: Override CPU architecture for optional dependencies (e.g., x64, arm64, * for all). Added in 1.2.23.
                 cwd: Set a specific cwd.
                 dev: Add dependency to "devDependencies".
                 dry_run: Perform a dry run without making changes.
@@ -299,9 +299,9 @@ class Bun(ToolBase[_R]):
                 frozen_lockfile: Disallow changes to lockfile.
                 global_: Install globally.
                 ignore_scripts: Skip lifecycle scripts in the project's package.json (dependency scripts are never run).
-                linker: Linker strategy (one of "isolated" or "hoisted").
+                linker: Linker strategy (one of "isolated" or "hoisted"). Added in 1.2.19.
                 lockfile_only: Generate a lockfile without installing dependencies.
-                minimum_release_age: Only install packages published at least N seconds ago (security feature).
+                minimum_release_age: Only install packages published at least N seconds ago (security feature). Added in 1.3.0.
                 network_concurrency: Maximum number of concurrent network requests. Defaults to `48`.
                 no_cache: Ignore manifest cache entirely.
                 no_progress: Disable the progress bar.
@@ -310,10 +310,10 @@ class Bun(ToolBase[_R]):
                 omit: Exclude 'dev', 'optional', or 'peer' dependencies from install.
                 only_missing: Only add dependencies to package.json if they are not already present.
                 optional: Add dependency to "optionalDependencies".
-                os: Override operating system for optional dependencies (e.g., linux, darwin, * for all).
+                os: Override operating system for optional dependencies (e.g., linux, darwin, * for all). Added in 1.2.23.
                 peer: Add dependency to "peerDependencies".
                 production: Don't install devDependencies.
-                quiet: Only show tarball name when packing.
+                quiet: Only show tarball name when packing. Added in 1.2.19.
                 registry: Use a specific registry by default, overriding .npmrc, bunfig.toml and environment variables.
                 save: Save to package.json (true by default). `save=off` emits `--no-save`.
                 save_text_lockfile: Save a text-based lockfile.
@@ -375,7 +375,7 @@ class Bun(ToolBase[_R]):
                 cafile: The same as `--ca`, but is a file path to the certificate.
                 concurrent_scripts: Maximum number of concurrent jobs for lifecycle scripts. Defaults to `2x CPU cores`.
                 config: Specify path to config file (bunfig.toml).
-                cpu: Override CPU architecture for optional dependencies (e.g., x64, arm64, * for all).
+                cpu: Override CPU architecture for optional dependencies (e.g., x64, arm64, * for all). Added in 1.2.23.
                 cwd: Set a specific cwd.
                 dry_run: Perform a dry run without making changes.
                 filter: Remove the package(s) from the matching workspaces instead of the current package. Added in 1.4.0.
@@ -383,18 +383,18 @@ class Bun(ToolBase[_R]):
                 frozen_lockfile: Disallow changes to lockfile.
                 global_: Install globally.
                 ignore_scripts: Skip lifecycle scripts in the project's package.json (dependency scripts are never run).
-                linker: Linker strategy (one of "isolated" or "hoisted").
+                linker: Linker strategy (one of "isolated" or "hoisted"). Added in 1.2.19.
                 lockfile_only: Generate a lockfile without installing dependencies.
-                minimum_release_age: Only install packages published at least N seconds ago (security feature).
+                minimum_release_age: Only install packages published at least N seconds ago (security feature). Added in 1.3.0.
                 network_concurrency: Maximum number of concurrent network requests. Defaults to `48`.
                 no_cache: Ignore manifest cache entirely.
                 no_progress: Disable the progress bar.
                 no_summary: Don't print a summary.
                 no_verify: Skip verifying integrity of newly downloaded packages.
                 omit: Exclude 'dev', 'optional', or 'peer' dependencies from install.
-                os: Override operating system for optional dependencies (e.g., linux, darwin, * for all).
+                os: Override operating system for optional dependencies (e.g., linux, darwin, * for all). Added in 1.2.23.
                 production: Don't install devDependencies.
-                quiet: Only show tarball name when packing.
+                quiet: Only show tarball name when packing. Added in 1.2.19.
                 registry: Use a specific registry by default, overriding .npmrc, bunfig.toml and environment variables.
                 save: Save to package.json (true by default). `save=off` emits `--no-save`.
                 save_text_lockfile: Save a text-based lockfile.
@@ -519,12 +519,12 @@ class Bun(ToolBase[_R]):
                 bun: Force a script or package to use Bun's runtime instead of Node.js (via symlinking node).
                 conditions: Pass custom conditions to resolve.
                 config: Specify path to Bun config file.
-                console_depth: Set the default depth for console.log object inspection. Defaults to `2`.
-                cpu_prof: Start CPU profiler and write profile to disk on exit.
-                cpu_prof_dir: Specify the directory where the CPU profile will be saved.
+                console_depth: Set the default depth for console.log object inspection. Defaults to `2`. Added in 1.2.19.
+                cpu_prof: Start CPU profiler and write profile to disk on exit. Added in 1.3.2.
+                cpu_prof_dir: Specify the directory where the CPU profile will be saved. Added in 1.3.2.
                 cpu_prof_interval: Specify the sampling interval in microseconds for CPU profiling. Defaults to `1000`. Added in 1.3.9.
                 cpu_prof_md: Output CPU profile in markdown format (grep-friendly, designed for LLM analysis). Added in 1.3.7.
-                cpu_prof_name: Specify the name of the CPU profile file.
+                cpu_prof_name: Specify the name of the CPU profile file. Added in 1.3.2.
                 cron_period: Cron period for cron execution mode. Added in 1.3.11.
                 cron_title: Title for cron execution mode. Added in 1.3.11.
                 cwd: Absolute path to resolve files & entry points from.
@@ -540,7 +540,7 @@ class Bun(ToolBase[_R]):
                 experimental_stream_iter: Enable the experimental stream/iter API (node:stream/iter, node:zlib/iter). Added in 1.4.0.
                 expose_gc: Expose gc() on the global object.
                 extension_order: Defaults to: .tsx,.ts,.jsx,.js,.json.
-                feature: Enable a feature flag for dead-code elimination, e.g. --feature=SUPER_SECRET.
+                feature: Enable a feature flag for dead-code elimination, e.g. --feature=SUPER_SECRET. Added in 1.3.5.
                 fetch_preconnect: Preconnect to a URL while code is loading.
                 filter: Run a script in all workspace packages matching the pattern.
                 heap_prof: Write a heap profile to disk on exit (.heapprofile). Added in 1.3.7.
@@ -552,7 +552,7 @@ class Bun(ToolBase[_R]):
                 i: Auto-install dependencies during execution.
                 if_present: Exit without an error if the entrypoint does not exist.
                 ignore_dce_annotations: Ignore tree-shaking annotations such as @__PURE__.
-                import_: Alias of --preload, for Node.js compatibility.
+                import_: Alias of --preload, for Node.js compatibility. Added in 1.2.17.
                 insecure_http_parser: Use an insecure HTTP parser that accepts invalid HTTP headers. Added in 1.4.0.
                 inspect: Activate Bun's debugger.
                 inspect_brk: Activate Bun's debugger, set breakpoint on first line of code and wait.
@@ -563,14 +563,14 @@ class Bun(ToolBase[_R]):
                 jsx_fragment: Changes the function called when compiling JSX fragments.
                 jsx_import_source: Declares the module specifier to be used for importing the jsx and jsxs factory functions.
                 jsx_runtime: "automatic" (default) or "classic".
-                jsx_side_effects: Treat JSX elements as having side effects (disable pure annotations).
+                jsx_side_effects: Treat JSX elements as having side effects (disable pure annotations). Added in 1.2.22.
                 loader: Parse files with .ext:loader, e.g. --loader .js:jsx.
                 main_fields: Main fields to lookup in package.json.
                 max_http_header_size: Set the maximum size of HTTP headers in bytes.
-                no_addons: Throw an error if process.dlopen is called, and disable export condition "node-addons".
+                no_addons: Throw an error if process.dlopen is called, and disable export condition "node-addons". Added in 1.2.13.
                 no_clear_screen: Disable clearing the terminal screen on reload when --hot or --watch is enabled.
                 no_deprecation: Suppress all reporting of the custom deprecation.
-                no_env_file: Disable automatic loading of .env files.
+                no_env_file: Disable automatic loading of .env files. Added in 1.3.3.
                 no_exit_on_error: Continue running other scripts when one fails (with --parallel/--sequential). Added in 1.3.9.
                 no_install: Disable auto install in the Bun runtime.
                 no_macros: Disable macros from being executed in the bundler, transpiler and runtime.
@@ -592,7 +592,7 @@ class Bun(ToolBase[_R]):
                 shell: Control the shell used for package.json scripts.
                 silent: Don't print the script command.
                 smol: Use less memory, but run garbage collection more often.
-                sql_preconnect: Preconnect to PostgreSQL at startup.
+                sql_preconnect: Preconnect to PostgreSQL at startup. Added in 1.2.19.
                 throw_deprecation: Determine whether or not deprecation warnings result in errors.
                 title: Set the process title.
                 tls_max_v1_2: Set the default TLS maximum to TLSv1.2. Added in 1.4.0.
@@ -604,14 +604,14 @@ class Bun(ToolBase[_R]):
                 trace_deprecation: Show stack traces on deprecations. Added in 1.4.0.
                 trace_warnings: Show stack traces on process warnings. Added in 1.4.0.
                 tsconfig_override: Specify custom tsconfig.json.
-                unhandled_rejections: One of "strict", "throw", "warn", "none", or "warn-with-error-code".
-                use_bundled_ca: Use bundled CA store.
-                use_openssl_ca: Use OpenSSL's default CA store.
-                use_system_ca: Use the system's trusted certificate authorities.
-                user_agent: Set the default User-Agent header for HTTP requests.
+                unhandled_rejections: One of "strict", "throw", "warn", "none", or "warn-with-error-code". Added in 1.2.17.
+                use_bundled_ca: Use bundled CA store. Added in 1.2.23.
+                use_openssl_ca: Use OpenSSL's default CA store. Added in 1.2.23.
+                use_system_ca: Use the system's trusted certificate authorities. Added in 1.2.23.
+                user_agent: Set the default User-Agent header for HTTP requests. Added in 1.2.21.
                 watch: Automatically restart the process on file change.
                 watch_kill_signal: Signal whose handlers run when --watch restarts the process. Defaults to `SIGTERM`. Added in 1.4.0.
-                workspaces: Run a script in all workspace packages (from the "workspaces" field in package.json).
+                workspaces: Run a script in all workspace packages (from the "workspaces" field in package.json). Added in 1.2.22.
                 zero_fill_buffers: Boolean to force Buffer.allocUnsafe(size) to be zero-filled.
             """
             ...
@@ -660,26 +660,26 @@ class Bun(ToolBase[_R]):
             Args:
                 bail: Exit the test suite after <NUMBER> failures.
                 changed: Only run test files affected by changed files according to git. Added in 1.3.13.
-                concurrent: Treat all tests as `test.concurrent()` tests.
+                concurrent: Treat all tests as `test.concurrent()` tests. Added in 1.2.23.
                 coverage: Generate a coverage profile.
                 coverage_dir: Directory for coverage files.
                 coverage_reporter: Report coverage in 'text' and/or 'lcov'.
-                dots: Enable dots reporter.
+                dots: Enable dots reporter. Added in 1.3.0.
                 isolate: Run each test file in a fresh global object. `isolate=off` emits `--no-isolate`. Added in 1.3.13.
-                max_concurrency: Maximum number of concurrent tests to execute at once.
+                max_concurrency: Maximum number of concurrent tests to execute at once. Added in 1.2.23.
                 no_orphans: Exit when the parent process dies, and on exit kill every descendant. Added in 1.3.14.
                 only: Run only tests that are marked with "test.only()" or "describe.only()".
-                only_failures: Only display test failures, hiding passing tests.
+                only_failures: Only display test failures, hiding passing tests. Added in 1.3.1.
                 parallel: Run test files in parallel using N worker processes. Added in 1.3.13.
                 parallel_delay: Milliseconds the first --parallel worker must be busy before spawning the rest. Added in 1.3.13.
-                pass_with_no_tests: Exit with code 0 when no tests are found.
+                pass_with_no_tests: Exit with code 0 when no tests are found. Added in 1.3.1.
                 path_ignore_patterns: Glob patterns for test file paths to ignore. Added in 1.3.11.
-                randomize: Run tests in random order.
+                randomize: Run tests in random order. Added in 1.2.23.
                 reporter: Test output reporter format.
                 reporter_outfile: Output file path for the reporter format (required with --reporter).
                 rerun_each: Re-run each test file <NUMBER> times, helps catch certain bugs.
                 retry: Default retry count for all tests, overridden by per-test { retry: N }. Added in 1.3.10.
-                seed: Set the random seed for test randomization.
+                seed: Set the random seed for test randomization. Added in 1.2.23.
                 shard: Run a subset of test files, e.g. '--shard=1/3' runs the first of three shards. Added in 1.3.13.
                 test_name_pattern: Run only tests with a name that matches the given regex.
                 test_worker: (internal) Run as a --parallel worker, receiving files over IPC. Added in 1.3.13.
@@ -710,10 +710,10 @@ class Bun(ToolBase[_R]):
 
             Args:
                 bun: Force the command to run with Bun instead of Node.js.
-                no_install: Skip installation if package is not already installed.
-                package: Specify package to install when binary name differs from package name.
-                silent: Suppress output during installation.
-                verbose: Enable verbose output during installation.
+                no_install: Skip installation if package is not already installed. Added in 1.2.21.
+                package: Specify package to install when binary name differs from package name. Added in 1.2.21.
+                silent: Suppress output during installation. Added in 1.2.21.
+                verbose: Enable verbose output during installation. Added in 1.2.21.
             """
             ...
         @property
@@ -829,12 +829,12 @@ class Bun(ToolBase[_R]):
             bun: Force a script or package to use Bun's runtime instead of Node.js (via symlinking node).
             conditions: Pass custom conditions to resolve.
             config: Specify path to Bun config file.
-            console_depth: Set the default depth for console.log object inspection. Defaults to `2`.
-            cpu_prof: Start CPU profiler and write profile to disk on exit.
-            cpu_prof_dir: Specify the directory where the CPU profile will be saved.
+            console_depth: Set the default depth for console.log object inspection. Defaults to `2`. Added in 1.2.19.
+            cpu_prof: Start CPU profiler and write profile to disk on exit. Added in 1.3.2.
+            cpu_prof_dir: Specify the directory where the CPU profile will be saved. Added in 1.3.2.
             cpu_prof_interval: Specify the sampling interval in microseconds for CPU profiling. Defaults to `1000`. Added in 1.3.9.
             cpu_prof_md: Output CPU profile in markdown format (grep-friendly, designed for LLM analysis). Added in 1.3.7.
-            cpu_prof_name: Specify the name of the CPU profile file.
+            cpu_prof_name: Specify the name of the CPU profile file. Added in 1.3.2.
             cron_period: Cron period for cron execution mode. Added in 1.3.11.
             cron_title: Title for cron execution mode. Added in 1.3.11.
             cwd: Absolute path to resolve files & entry points from.
@@ -862,7 +862,7 @@ class Bun(ToolBase[_R]):
             i: Auto-install dependencies during execution.
             if_present: Exit without an error if the entrypoint does not exist.
             ignore_dce_annotations: Ignore tree-shaking annotations such as @__PURE__. Added in 1.4.0.
-            import_: Alias of --preload, for Node.js compatibility.
+            import_: Alias of --preload, for Node.js compatibility. Added in 1.2.17.
             insecure_http_parser: Use an insecure HTTP parser that accepts invalid HTTP headers. Added in 1.4.0.
             inspect: Activate Bun's debugger.
             inspect_brk: Activate Bun's debugger, set breakpoint on first line of code and wait.
@@ -877,10 +877,10 @@ class Bun(ToolBase[_R]):
             loader: Parse files with .ext:loader, e.g. --loader .js:jsx. Added in 1.4.0.
             main_fields: Main fields to lookup in package.json. Added in 1.4.0.
             max_http_header_size: Set the maximum size of HTTP headers in bytes.
-            no_addons: Throw an error if process.dlopen is called, and disable export condition "node-addons".
+            no_addons: Throw an error if process.dlopen is called, and disable export condition "node-addons". Added in 1.2.13.
             no_clear_screen: Disable clearing the terminal screen on reload when --hot or --watch is enabled.
             no_deprecation: Suppress all reporting of the custom deprecation.
-            no_env_file: Disable automatic loading of .env files.
+            no_env_file: Disable automatic loading of .env files. Added in 1.3.3.
             no_exit_on_error: Continue running other scripts when one fails (with --parallel/--sequential). Added in 1.3.9.
             no_install: Disable auto install in the Bun runtime.
             no_macros: Disable macros from being executed in the bundler, transpiler and runtime. Added in 1.4.0.
@@ -903,7 +903,7 @@ class Bun(ToolBase[_R]):
             shell: Control the shell used for package.json scripts.
             silent: Don't print the script command.
             smol: Use less memory, but run garbage collection more often.
-            sql_preconnect: Preconnect to PostgreSQL at startup.
+            sql_preconnect: Preconnect to PostgreSQL at startup. Added in 1.2.19.
             throw_deprecation: Determine whether or not deprecation warnings result in errors.
             title: Set the process title.
             tls_max_v1_2: Set the default TLS maximum to TLSv1.2. Added in 1.4.0.
@@ -915,14 +915,14 @@ class Bun(ToolBase[_R]):
             trace_deprecation: Show stack traces on deprecations. Added in 1.4.0.
             trace_warnings: Show stack traces on process warnings. Added in 1.4.0.
             tsconfig_override: Specify custom tsconfig.json. Added in 1.4.0.
-            unhandled_rejections: One of "strict", "throw", "warn", "none", or "warn-with-error-code".
-            use_bundled_ca: Use bundled CA store.
-            use_openssl_ca: Use OpenSSL's default CA store.
-            use_system_ca: Use the system's trusted certificate authorities.
-            user_agent: Set the default User-Agent header for HTTP requests.
+            unhandled_rejections: One of "strict", "throw", "warn", "none", or "warn-with-error-code". Added in 1.2.17.
+            use_bundled_ca: Use bundled CA store. Added in 1.2.23.
+            use_openssl_ca: Use OpenSSL's default CA store. Added in 1.2.23.
+            use_system_ca: Use the system's trusted certificate authorities. Added in 1.2.23.
+            user_agent: Set the default User-Agent header for HTTP requests. Added in 1.2.21.
             watch: Automatically restart the process on file change.
             watch_kill_signal: Signal whose handlers run when --watch restarts the process. Defaults to `SIGTERM`. Added in 1.4.0.
-            workspaces: Run a script in all workspace packages (from the "workspaces" field in package.json).
+            workspaces: Run a script in all workspace packages (from the "workspaces" field in package.json). Added in 1.2.22.
             zero_fill_buffers: Boolean to force Buffer.allocUnsafe(size) to be zero-filled.
         """
         ...

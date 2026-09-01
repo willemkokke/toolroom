@@ -37,6 +37,7 @@ class GitChangelog(ToolBase[_R]):
         provider: Value = ...,
         release_notes: Flag = ...,
         sections: Value = ...,
+        style: Flag = ...,
         template: Value = ...,
         trailers: Flag = ...,
         version_regex: Value = ...,
@@ -46,29 +47,30 @@ class GitChangelog(ToolBase[_R]):
         """Automatic Changelog generator using Jinja2 templates.
 
         Args:
-            bump: Specify the bump from latest version for the set of unreleased commits.
+            bump: Specify the bump from latest version for the set of unreleased commits. Added in 2.3.0.
             bump_latest: Deprecated, use --bump=auto instead.
-            bumped_version: Show bumped version and exit.
-            config_file: Configuration file(s). May be repeated: a list emits the flag once per item.
-            convention: The commit convention to match against.
-            debug_info: Print debug information.
-            filter_commits: The Git revision-range filter to use (e.g.
+            bumped_version: Show bumped version and exit. Added in 2.6.0.
+            config_file: Configuration file(s). May be repeated: a list emits the flag once per item. Added in 2.3.0.
+            convention: The commit convention to match against. Added in 2.4.1.
+            debug_info: Print debug information. Added in 2.3.2.
+            filter_commits: The Git revision-range filter to use (e.g. Added in 2.4.0.
             in_place: Insert new entries (versions missing from changelog) in-place.
-            include_all: Include all commits, even those without a recognized type.
-            input: Read from given file when creating release notes.
-            jinja_context: Pass additional key/value pairs to the template. May be repeated: a list emits the flag once per item.
+            include_all: Include all commits, even those without a recognized type. Added in 2.7.0.
+            input: Read from given file when creating release notes. Added in 2.0.0.
+            jinja_context: Pass additional key/value pairs to the template. May be repeated: a list emits the flag once per item. Added in 2.5.1.
             marker_line: A marker line at which to insert new entries (versions missing from changelog).
-            no_zerover: By default, breaking changes on a 0.x don't bump the major version, maintaining it at 0.
-            omit_empty_versions: Omit empty versions from the output.
+            no_zerover: By default, breaking changes on a 0.x don't bump the major version, maintaining it at 0. Added in 2.4.0.
+            omit_empty_versions: Omit empty versions from the output. Added in 2.2.0.
             output: Output to given file.
             parse_refs: Parse provider-specific references in commit messages (GitHub/GitLab/Bitbucket issues, PRs, etc.).
-            provider: Explicitly specify the repository provider.
-            release_notes: Output release notes to stdout based on the last entry in the changelog.
+            provider: Explicitly specify the repository provider. Added in 2.3.0.
+            release_notes: Output release notes to stdout based on the last entry in the changelog. Added in 2.0.0.
             sections: A comma-separated list of sections to render.
+            style: The commit convention to match against. Gone since 2.4.1.
             template: The Jinja2 template to use.
             trailers: Parse Git trailers in the commit message.
             version_regex: A regular expression to match versions in the existing changelog (used to find the latest release) when writing in-place.
-            versioning: Versioning scheme to use when bumping and comparing versions.
+            versioning: Versioning scheme to use when bumping and comparing versions. Added in 2.5.1.
         """
         ...
     @property

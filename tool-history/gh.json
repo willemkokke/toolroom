@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "tool": "gh",
- "observed_from": "2.88.0",
+ "observed_from": "2.75.1",
  "base": {
   "version": "2.98.0",
   "date": "2026-08-20",
@@ -10,7 +10,7 @@
    "Windows",
    "macOS"
   ],
-  "extractor": 3,
+  "extractor": 4,
   "surface": {
    "help": "Work seamlessly with GitHub from the command line.",
    "verbs": {
@@ -2533,7 +2533,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "pr.checkout\tworktree"
    ]
@@ -2545,7 +2545,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "api\tallow_escape_sequences"
    ]
@@ -2557,7 +2557,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.94.0": {
    "date": "2026-06-10",
@@ -2566,7 +2566,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "revert": {
     "issue.list\tauthor": {
      "flags": [
@@ -2599,7 +2599,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "issue.create\tblocked_by",
     "issue.create\tblocking",
@@ -2615,7 +2615,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.91.0": {
    "date": "2026-04-22",
@@ -2624,7 +2624,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.90.0": {
    "date": "2026-04-16",
@@ -2633,7 +2633,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.89.0": {
    "date": "2026-03-26",
@@ -2642,7 +2642,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.88.1": {
    "date": "2026-03-12",
@@ -2651,7 +2651,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.88.0": {
    "date": "2026-03-10",
@@ -2660,7 +2660,258 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
+  },
+  "2.87.3": {
+   "date": "2026-02-23",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "repo.clone\tno_upstream"
+   ]
+  },
+  "2.87.2": {
+   "date": "2026-02-20",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.87.1": {
+   "date": "2026-02-20",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.87.0": {
+   "date": "2026-02-18",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.86.0": {
+   "date": "2026-01-21",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "revert": {
+    "release.upload\tclobber": {
+     "flags": [
+      "--clobber"
+     ],
+     "negation": "",
+     "help": "Overwrite existing assets of the same name",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    }
+   }
+  },
+  "2.85.0": {
+   "date": "2026-01-14",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.83.2": {
+   "date": "2025-12-10",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.83.1": {
+   "date": "2025-11-13",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.83.0": {
+   "date": "2025-11-04",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.82.1": {
+   "date": "2025-10-22",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "revert": {
+    "api\tfield": {
+     "flags": [
+      "--field",
+      "-F"
+     ],
+     "negation": "",
+     "help": "Add a typed parameter in key=value format",
+     "type": "str",
+     "default": null,
+     "choices": []
+    }
+   }
+  },
+  "2.82.0": {
+   "date": "2025-10-15",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.81.0": {
+   "date": "2025-10-01",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.80.0": {
+   "date": "2025-09-23",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "auth.status\tjq",
+    "auth.status\tjson",
+    "auth.status\ttemplate"
+   ]
+  },
+  "2.79.0": {
+   "date": "2025-09-09",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.78.0": {
+   "date": "2025-08-21",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "auth.login\tclipboard"
+   ],
+   "revert": {
+    "release.create\tgenerate_notes": {
+     "flags": [
+      "--generate-notes"
+     ],
+     "negation": "",
+     "help": "Automatically generate title and notes for the release",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    },
+    "release.create\tnotes_from_tag": {
+     "flags": [
+      "--notes-from-tag"
+     ],
+     "negation": "",
+     "help": "Automatically generate notes from annotated tag",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    }
+   }
+  },
+  "2.77.0": {
+   "date": "2025-08-21",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.76.2": {
+   "date": "2025-07-30",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.76.1": {
+   "date": "2025-07-23",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.76.0": {
+   "date": "2025-07-17",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "revert": {
+    "api\tpreview": {
+     "flags": [
+      "--preview",
+      "-p"
+     ],
+     "negation": "",
+     "help": "GitHub API preview names to request (without the \"-preview\" suffix)",
+     "type": "str",
+     "default": null,
+     "choices": []
+    }
+   }
+  },
+  "2.75.1": {
+   "date": "2025-07-14",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
   }
  }
 }

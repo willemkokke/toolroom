@@ -79,7 +79,7 @@ class Mkdocs(ToolBase[_R]):
                 force: Force the push to the repository.
                 ignore_version: Ignore check that build is not being deployed with an older version of MkDocs.
                 message: A commit message to use when committing to the GitHub Pages remote branch. Commit {sha} and MkDocs {version} are available as expansions.
-                no_history: Replace the whole Git history with one new commit.
+                no_history: Replace the whole Git history with one new commit. Added in 1.3.0.
                 quiet: Silence warnings.
                 remote_branch: The remote branch to commit to for GitHub Pages. This overrides the value specified in config.
                 remote_name: The remote name to commit to for GitHub Pages. This overrides the value specified in config.
@@ -151,7 +151,7 @@ class Mkdocs(ToolBase[_R]):
                 theme: The theme to use when building your documentation.
                 use_directory_urls: Use directory URLs when building pages (the default). `use_directory_urls=off` emits `--no-directory-urls`.
                 verbose: Enable verbose output.
-                watch: A directory or file to watch for live reloading. Can be supplied multiple times. May be repeated: a list emits the flag once per item.
+                watch: A directory or file to watch for live reloading. Can be supplied multiple times. May be repeated: a list emits the flag once per item. Added in 1.3.0.
                 watch_theme: Include the theme in list of files to watch for live reloading. Ignored when live reload is not used.
             """
             ...

@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "tool": "docker",
- "observed_from": "29.4.1",
+ "observed_from": "28.4.0",
  "base": {
   "version": "29.7.2",
   "date": "2026-08-06",
@@ -4273,6 +4273,335 @@
     "run\tio_maxiops": [
      "Linux"
     ]
+   }
+  },
+  "29.4.0": {
+   "date": "2026-04-07",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "build\tcompress",
+    "build\tcpu_period",
+    "build\tcpu_quota",
+    "build\tcpu_shares",
+    "build\tcpuset_cpus",
+    "build\tcpuset_mems",
+    "build\tforce_rm",
+    "build\tisolation",
+    "build\tmemory",
+    "build\tmemory_swap",
+    "build\trm",
+    "build\tsecurity_opt"
+   ],
+   "absent": {
+    "run\tcpu_count": [
+     "Linux"
+    ],
+    "run\tcpu_percent": [
+     "Linux"
+    ],
+    "run\tio_maxbandwidth": [
+     "Linux"
+    ],
+    "run\tio_maxiops": [
+     "Linux"
+    ]
+   }
+  },
+  "29.3.1": {
+   "date": "2026-03-25",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "29.3.0": {
+   "date": "2026-03-05",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "29.2.1": {
+   "date": "2026-02-02",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "29.2.0": {
+   "date": "2026-01-26",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "29.1.5": {
+   "date": "2026-01-16",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "build\tpolicy"
+   ],
+   "revert": {
+    "build\tpush": {
+     "flags": [
+      "--push"
+     ],
+     "negation": "",
+     "help": "Shorthand for \"--output=type=registry\"",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    }
+   }
+  },
+  "29.1.4": {
+   "date": "2026-01-09",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "29.1.3": {
+   "date": "2025-12-12",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "29.1.2": {
+   "date": "2025-12-02",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "29.1.1": {
+   "date": "2025-11-28",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "29.1.0": {
+   "date": "2025-11-27",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "29.0.4": {
+   "date": "2025-11-24",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "29.0.3": {
+   "date": "2025-11-20",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "29.0.2": {
+   "date": "2025-11-17",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "29.0.1": {
+   "date": "2025-11-14",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "29.0.0": {
+   "date": "2025-11-10",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "revert": {
+    "build\ttag": {
+     "flags": [
+      "--tag",
+      "-t"
+     ],
+     "negation": "",
+     "help": "Name and optionally a tag (format: \"name:tag\")",
+     "type": "list[str]",
+     "default": null,
+     "choices": []
+    }
+   }
+  },
+  "28.5.2": {
+   "date": "2025-11-05",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "add": {
+    "pull\tdisable_content_trust": {
+     "flags": [
+      "--disable-content-trust"
+     ],
+     "negation": "",
+     "help": "Skip image verification",
+     "type": "bool",
+     "default": true,
+     "choices": []
+    },
+    "push\tdisable_content_trust": {
+     "flags": [
+      "--disable-content-trust"
+     ],
+     "negation": "",
+     "help": "Skip image signing",
+     "type": "bool",
+     "default": true,
+     "choices": []
+    },
+    "run\tdisable_content_trust": {
+     "flags": [
+      "--disable-content-trust"
+     ],
+     "negation": "",
+     "help": "Skip image verification",
+     "type": "bool",
+     "default": true,
+     "choices": []
+    },
+    "run\tkernel_memory": {
+     "flags": [
+      "--kernel-memory"
+     ],
+     "negation": "",
+     "help": "Kernel memory limit",
+     "type": "str",
+     "default": null,
+     "choices": []
+    }
+   }
+  },
+  "28.5.1": {
+   "date": "2025-10-08",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "revert": {
+    "compose.exec\tno_tty": {
+     "flags": [
+      "--no-tty",
+      "-T"
+     ],
+     "negation": "",
+     "help": "Disable pseudo-TTY allocation",
+     "type": "str",
+     "default": true,
+     "choices": []
+    }
+   }
+  },
+  "28.5.0": {
+   "date": "2025-10-02",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "28.4.0": {
+   "date": "2025-09-03",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "compose.exec\tno_tty"
+   ],
+   "add": {
+    "compose.exec\tno_TTY": {
+     "flags": [
+      "--no-TTY",
+      "-T"
+     ],
+     "negation": "",
+     "help": "Disable pseudo-TTY allocation",
+     "type": "str",
+     "default": true,
+     "choices": []
+    }
+   },
+   "revert": {
+    "build\tallow": {
+     "flags": [
+      "--allow"
+     ],
+     "negation": "",
+     "help": "Allow extra privileged entitlement (e.g., \"network.host\", \"security.insecure\")",
+     "type": "list[str]",
+     "default": null,
+     "choices": []
+    },
+    "build\tprogress": {
+     "flags": [
+      "--progress"
+     ],
+     "negation": "",
+     "help": "Set type of progress output (\"auto\", \"quiet\", \"plain\", \"tty\", \"rawjson\")",
+     "type": "str",
+     "default": "auto",
+     "choices": []
+    }
    }
   }
  }

@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "tool": "markdownlint",
- "observed_from": "0.18.1",
+ "observed_from": "0.12.0",
  "base": {
   "version": "0.23.2",
   "date": "2026-07-29",
@@ -10,7 +10,7 @@
    "Windows",
    "macOS"
   ],
-  "extractor": 3,
+  "extractor": 4,
   "surface": {
    "help": "",
    "verbs": {
@@ -84,7 +84,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.23.0": {
    "date": "2026-07-01",
@@ -93,7 +93,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.22.1": {
    "date": "2026-04-22",
@@ -102,7 +102,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.22.0": {
    "date": "2026-03-22",
@@ -111,7 +111,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.21.0": {
    "date": "2026-02-15",
@@ -120,7 +120,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tconfigPointer"
    ]
@@ -132,7 +132,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.19.1": {
    "date": "2025-11-22",
@@ -141,7 +141,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.19.0": {
    "date": "2025-11-13",
@@ -150,7 +150,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.18.1": {
    "date": "2025-05-15",
@@ -159,10 +159,100 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tformat"
    ]
+  },
+  "0.18.0": {
+   "date": "2025-05-11",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "0.17.2": {
+   "date": "2025-01-17",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "0.17.1": {
+   "date": "2024-12-31",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "0.17.0": {
+   "date": "2024-12-26",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "0.16.0": {
+   "date": "2024-12-09",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "0.15.0": {
+   "date": "2024-11-09",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "0.14.0": {
+   "date": "2024-09-06",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "0.13.0": {
+   "date": "2024-04-04",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "0.12.1": {
+   "date": "2024-01-14",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "0.12.0": {
+   "date": "2024-01-12",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
   }
  }
 }

@@ -84,13 +84,13 @@ class Djlint(ToolBase[_R]):
             exclude: Override the default exclude paths.
             extend_exclude: Add additional paths to the default exclude.
             extension: File extension to check. Defaults to `html`.
-            format_attribute_js_json: Also format JavaScript/JSON inside HTML attributes.
-            format_attribute_js_json_min_props: Minimum number of properties to treat attribute content as JS/JSON.
-            format_attribute_js_json_pattern: Regex pattern to match JavaScript attributes.
+            format_attribute_js_json: Also format JavaScript/JSON inside HTML attributes. Added in 1.37.0.
+            format_attribute_js_json_min_props: Minimum number of properties to treat attribute content as JS/JSON. Added in 1.37.0.
+            format_attribute_js_json_pattern: Regex pattern to match JavaScript attributes. Added in 1.37.0.
             format_attribute_template_tags: Attempt to format template syntax inside of tag attributes.
             format_css: Also format contents of <style> tags.
             format_js: Also format contents of <script> tags.
-            github_output: Output GitHub-compatible formatting.
+            github_output: Output GitHub-compatible formatting. Added in 1.37.0.
             ignore: Codes to ignore.
             ignore_blocks: Comma list of template blocks to not indent.
             ignore_case: Do not fix case on known html tags.
@@ -109,14 +109,14 @@ class Djlint(ToolBase[_R]):
             no_set_formatting: Do not attempt to format set contents.
             per_file_ignores: Ignore linter rules on a per-file basis. May be repeated: a list emits the flag once per item.
             preserve_blank_lines: Attempt to preserve blank lines.
-            preserve_class_newlines: Preserve line breaks inside multiline class attributes.
+            preserve_class_newlines: Preserve line breaks inside multiline class attributes. Added in 1.39.0.
             preserve_leading_space: Attempt to preserve leading space on text.
             profile: Enable defaults by template language. Defaults to `html`.
             quiet: Do not print diff when reformatting.
             reformat: Reformat the file(s).
             require_pragma: Only format or lint files that starts with a comment with the text 'djlint:on'.
             rules: Path to custom rules file in .djlint_rules.yaml format. Added in 1.41.0.
-            single_attribute_per_line: When an opening tag wraps, put each attribute on its own line.
+            single_attribute_per_line: When an opening tag wraps, put each attribute on its own line. Added in 1.40.0.
             statistics: Count the number of occurrences of each error/warning code.
             stdin_filename: Filename to use for per-file-ignores and messages when reading from stdin. Defaults to `-`. Added in 1.43.0.
             use_gitignore: Use .gitignore file to extend excludes.

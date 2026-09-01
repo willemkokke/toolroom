@@ -1,16 +1,16 @@
 {
  "schema": 1,
  "tool": "claude",
- "observed_from": "2.1.226",
+ "observed_from": "2.1.206",
  "base": {
-  "version": "2.1.238",
-  "date": "2026-08-20",
+  "version": "2.1.252",
+  "date": "2026-08-31",
   "platforms": [
    "Linux",
    "Windows",
    "macOS"
   ],
-  "extractor": 3,
+  "extractor": 4,
   "surface": {
    "help": "Claude Code - starts an interactive session by default, use -p/--print for",
    "verbs": {
@@ -127,7 +127,7 @@
         "--bg"
        ],
        "negation": "",
-       "help": "Start the session as a background agent and return immediately (manage with `claude agents`)",
+       "help": "Start the session in the background and return immediately",
        "type": "bool",
        "default": null,
        "choices": []
@@ -497,6 +497,16 @@
        "default": null,
        "choices": []
       },
+      "restricted": {
+       "flags": [
+        "--restricted"
+       ],
+       "negation": "",
+       "help": "Restricted mode: removes the built-in tools that run commands or code (Bash, PowerShell, REPL and the other code-running tools) and WebFetch unless --tools names them, and ignores user, project and local settings files (managed settings and --settings still apply; add --strict-mcp-config to skip MCP servers too)",
+       "type": "bool",
+       "default": null,
+       "choices": []
+      },
       "resume": {
        "flags": [
         "--resume",
@@ -747,6 +757,16 @@
        "default": null,
        "choices": []
       },
+      "restricted": {
+       "flags": [
+        "--restricted"
+       ],
+       "negation": "",
+       "help": "Start dispatched sessions in restricted mode",
+       "type": "bool",
+       "default": null,
+       "choices": []
+      },
       "setting_sources": {
        "flags": [
         "--setting-sources"
@@ -940,7 +960,7 @@
         "-H"
        ],
        "negation": "",
-       "help": "Set WebSocket headers (e.g",
+       "help": "Set headers for HTTP/SSE servers (e.g",
        "type": "str",
        "default": null,
        "choices": []
@@ -970,7 +990,7 @@
      }
     },
     "mcp.add_json": {
-     "help": "Add an MCP server (stdio or SSE) with a JSON string",
+     "help": "Add an MCP server (stdio, SSE, HTTP, or WebSocket) with a JSON string",
      "wraps": false,
      "positional": "required",
      "lead": "name",
@@ -1364,6 +1384,147 @@
   }
  },
  "deltas": {
+  "2.1.251": {
+   "date": "2026-08-28",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.1.250": {
+   "date": "2026-08-27",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "revert": {
+    "\tbg": {
+     "flags": [
+      "--background",
+      "--bg"
+     ],
+     "negation": "",
+     "help": "Start the session as a background agent and return immediately (manage with `claude agents`)",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    },
+    "mcp.add\theader": {
+     "flags": [
+      "--header",
+      "-H"
+     ],
+     "negation": "",
+     "help": "Set WebSocket headers (e.g",
+     "type": "str",
+     "default": null,
+     "choices": []
+    }
+   },
+   "verbs": {
+    "mcp.add_json": {
+     "help": "Add an MCP server (stdio or SSE) with a JSON string"
+    }
+   }
+  },
+  "2.1.248": {
+   "date": "2026-08-27",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.1.247": {
+   "date": "2026-08-26",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "\trestricted",
+    "agents\trestricted"
+   ]
+  },
+  "2.1.246": {
+   "date": "2026-08-25",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.1.245": {
+   "date": "2026-08-25",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.1.243": {
+   "date": "2026-08-24",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.1.242": {
+   "date": "2026-08-24",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.1.241": {
+   "date": "2026-08-22",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.1.240": {
+   "date": "2026-08-22",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.1.239": {
+   "date": "2026-08-21",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.1.238": {
+   "date": "2026-08-20",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
   "2.1.237": {
    "date": "2026-08-19",
    "platforms": [
@@ -1371,7 +1532,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "revert": {
     "plugin.install\tyes": {
      "flags": [
@@ -1404,7 +1565,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.1.235": {
    "date": "2026-08-18",
@@ -1413,7 +1574,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.1.234": {
    "date": "2026-08-17",
@@ -1422,7 +1583,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.1.233": {
    "date": "2026-08-14",
@@ -1431,7 +1592,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.1.232": {
    "date": "2026-08-13",
@@ -1440,7 +1601,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "verbs": {
     "plugin.validate": {
      "help": "Validate a plugin or marketplace manifest"
@@ -1454,7 +1615,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.1.229": {
    "date": "2026-08-12",
@@ -1463,7 +1624,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.1.228": {
    "date": "2026-08-11",
@@ -1472,7 +1633,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "plugin.install\tyes",
     "plugin.update\tyes"
@@ -1485,7 +1646,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.1.226": {
    "date": "2026-08-09",
@@ -1494,7 +1655,220 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
+  },
+  "2.1.225": {
+   "date": "2026-08-07",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.1.224": {
+   "date": "2026-08-07",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.1.223": {
+   "date": "2026-08-05",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "\tcloud",
+    "\tenvironment",
+    "\tteleport"
+   ]
+  },
+  "2.1.222": {
+   "date": "2026-08-04",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.1.221": {
+   "date": "2026-08-03",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.1.220": {
+   "date": "2026-07-24",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "\tautocompact"
+   ]
+  },
+  "2.1.219": {
+   "date": "2026-07-24",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.1.218": {
+   "date": "2026-07-22",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.1.217": {
+   "date": "2026-07-21",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.1.216": {
+   "date": "2026-07-20",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.1.215": {
+   "date": "2026-07-19",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.1.214": {
+   "date": "2026-07-18",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.1.213": {
+   "date": "2026-07-17",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.1.212": {
+   "date": "2026-07-16",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "revert": {
+    "agents\tall": {
+     "flags": [
+      "--all"
+     ],
+     "negation": "",
+     "help": "With --json: include completed sessions (the full agent view list)",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    },
+    "agents\tjson": {
+     "flags": [
+      "--json"
+     ],
+     "negation": "",
+     "help": "Print active sessions as a JSON array and exit (for scripting; does not require a TTY)",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    }
+   }
+  },
+  "2.1.211": {
+   "date": "2026-07-15",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.1.210": {
+   "date": "2026-07-14",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "\tforward_subagent_text"
+   ]
+  },
+  "2.1.209": {
+   "date": "2026-07-14",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.1.208": {
+   "date": "2026-07-13",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.1.207": {
+   "date": "2026-07-10",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.1.206": {
+   "date": "2026-07-09",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
   }
  }
 }

@@ -35,7 +35,7 @@ class Gh(ToolBase[_R]):
                 """Authenticate with a GitHub host.
 
                 Args:
-                    clipboard: Copy one-time OAuth device code to clipboard.
+                    clipboard: Copy one-time OAuth device code to clipboard. Added in 2.79.0.
                     git_protocol: The protocol to use for git operations on this host: {ssh|https}.
                     hostname: The hostname of the GitHub instance to authenticate with.
                     insecure_storage: Save authentication credentials in plain text instead of credential store.
@@ -67,10 +67,10 @@ class Gh(ToolBase[_R]):
                 Args:
                     active: Display the active account only.
                     hostname: Check only a specific hostname's auth status.
-                    jq: Filter JSON output using a jq expression.
-                    json: Output JSON with the specified fields.
+                    jq: Filter JSON output using a jq expression. Added in 2.81.0.
+                    json: Output JSON with the specified fields. Added in 2.81.0.
                     show_token: Display the auth token.
-                    template: Format JSON output using a Go template; see "gh help formatting".
+                    template: Format JSON output using a Go template; see "gh help formatting". Added in 2.81.0.
                 """
                 ...
             @property
@@ -683,7 +683,7 @@ class Gh(ToolBase[_R]):
                 by listing
 
                 Args:
-                    no_upstream: Do not add an upstream remote when cloning a fork.
+                    no_upstream: Do not add an upstream remote when cloning a fork. Added in 2.88.0.
                     upstream_remote_name: Upstream remote name when cloning a fork. Defaults to `upstream`.
                 """
                 ...

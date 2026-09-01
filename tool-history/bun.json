@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "tool": "bun",
- "observed_from": "1.3.5",
+ "observed_from": "1.2.9",
  "base": {
   "version": "1.4.0",
   "date": "2026-08-20",
@@ -10,7 +10,7 @@
    "Windows",
    "macOS"
   ],
-  "extractor": 3,
+  "extractor": 4,
   "surface": {
    "help": "Bun is a fast JavaScript runtime, package manager, bundler, and test runner.",
    "verbs": {
@@ -4083,7 +4083,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tdefine",
     "\tdisable_warning",
@@ -4224,7 +4224,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\texperimental_http2_fetch",
     "\texperimental_http3_fetch",
@@ -4242,7 +4242,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "test\tchanged",
     "test\tisolate",
@@ -4291,7 +4291,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "1.3.10": {
    "date": "2026-02-26",
@@ -4300,7 +4300,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tcron_period",
     "\tcron_title",
@@ -4318,7 +4318,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "test\tretry"
    ]
@@ -4330,7 +4330,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tcpu_prof_interval",
     "\tno_exit_on_error",
@@ -4349,7 +4349,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "build\tmetafile_md"
    ]
@@ -4361,7 +4361,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tcpu_prof_md",
     "\theap_prof",
@@ -4382,11 +4382,349 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "build\tcompile_executable_path",
     "build\tmetafile"
    ]
+  },
+  "1.3.4": {
+   "date": "2025-12-07",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "run\tfeature"
+   ]
+  },
+  "1.3.3": {
+   "date": "2025-11-21",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "build\tcompile_autoload_package_json",
+    "build\tcompile_autoload_tsconfig"
+   ],
+   "revert": {
+    "add\tdry_run": {
+     "flags": [
+      "--dry-run"
+     ],
+     "negation": "",
+     "help": "Don't install anything",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    },
+    "install\tdry_run": {
+     "flags": [
+      "--dry-run"
+     ],
+     "negation": "",
+     "help": "Don't install anything",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    },
+    "remove\tdry_run": {
+     "flags": [
+      "--dry-run"
+     ],
+     "negation": "",
+     "help": "Don't install anything",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    }
+   }
+  },
+  "1.3.2": {
+   "date": "2025-11-08",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "\tno_env_file",
+    "build\tcompile_autoload_bunfig",
+    "build\tcompile_autoload_dotenv",
+    "run\tno_env_file"
+   ]
+  },
+  "1.3.1": {
+   "date": "2025-10-22",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "\tcpu_prof",
+    "\tcpu_prof_dir",
+    "\tcpu_prof_name",
+    "run\tcpu_prof",
+    "run\tcpu_prof_dir",
+    "run\tcpu_prof_name"
+   ]
+  },
+  "1.3.0": {
+   "date": "2025-10-10",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "test\tonly_failures",
+    "test\tpass_with_no_tests"
+   ]
+  },
+  "1.2.23": {
+   "date": "2025-09-28",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "add\tminimum_release_age",
+    "install\tminimum_release_age",
+    "remove\tminimum_release_age",
+    "test\tdots",
+    "test\tonly"
+   ]
+  },
+  "1.2.22": {
+   "date": "2025-09-14",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "\tuse_bundled_ca",
+    "\tuse_openssl_ca",
+    "\tuse_system_ca",
+    "add\tcpu",
+    "add\tos",
+    "install\tcpu",
+    "install\tos",
+    "remove\tcpu",
+    "remove\tos",
+    "run\tuse_bundled_ca",
+    "run\tuse_openssl_ca",
+    "run\tuse_system_ca",
+    "test\tconcurrent",
+    "test\tmax_concurrency",
+    "test\trandomize",
+    "test\tseed"
+   ],
+   "add": {
+    "test\tonly": {
+     "flags": [
+      "--only"
+     ],
+     "negation": "",
+     "help": "Only run tests that are marked with \"test.only()\"",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    }
+   },
+   "revert": {
+    "test\treporter": {
+     "flags": [
+      "--reporter"
+     ],
+     "negation": "",
+     "help": "Specify the test reporter",
+     "type": "str",
+     "default": null,
+     "choices": []
+    },
+    "test\treporter_outfile": {
+     "flags": [
+      "--reporter-outfile"
+     ],
+     "negation": "",
+     "help": "The output file used for the format from --reporter",
+     "type": "str",
+     "default": null,
+     "choices": []
+    }
+   }
+  },
+  "1.2.21": {
+   "date": "2025-08-25",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "\tworkspaces",
+    "build\tkeep_names",
+    "run\tjsx_side_effects",
+    "run\tworkspaces"
+   ]
+  },
+  "1.2.20": {
+   "date": "2025-08-10",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "\tuser_agent",
+    "build\tcompile_exec_argv",
+    "build\twindows_copyright",
+    "build\twindows_description",
+    "build\twindows_publisher",
+    "build\twindows_title",
+    "build\twindows_version",
+    "run\tuser_agent",
+    "x\tno_install",
+    "x\tpackage",
+    "x\tsilent",
+    "x\tverbose"
+   ]
+  },
+  "1.2.19": {
+   "date": "2025-07-19",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "1.2.18": {
+   "date": "2025-07-03",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "\tconsole_depth",
+    "\tsql_preconnect",
+    "add\tlinker",
+    "add\tquiet",
+    "install\tlinker",
+    "install\tquiet",
+    "remove\tlinker",
+    "remove\tquiet",
+    "run\tconsole_depth",
+    "run\tsql_preconnect"
+   ]
+  },
+  "1.2.17": {
+   "date": "2025-06-21",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "1.2.16": {
+   "date": "2025-06-12",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "\timport",
+    "\tunhandled_rejections",
+    "run\timport",
+    "run\tunhandled_rejections"
+   ]
+  },
+  "1.2.15": {
+   "date": "2025-05-28",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "1.2.14": {
+   "date": "2025-05-21",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "1.2.13": {
+   "date": "2025-05-10",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "1.2.12": {
+   "date": "2025-05-04",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "\tno_addons",
+    "run\tno_addons"
+   ]
+  },
+  "1.2.11": {
+   "date": "2025-04-29",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "1.2.10": {
+   "date": "2025-04-17",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "1.2.9": {
+   "date": "2025-04-09",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
   }
  }
 }
