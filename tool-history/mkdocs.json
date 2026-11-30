@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "tool": "mkdocs",
- "observed_from": "1.4.0",
+ "observed_from": "1.2.3",
  "base": {
   "version": "1.6.1",
   "date": "2026-07-29",
@@ -10,7 +10,7 @@
    "Windows",
    "macOS"
   ],
-  "extractor": 3,
+  "extractor": 4,
   "surface": {
    "help": "MkDocs - Project documentation with Markdown.",
    "verbs": {
@@ -494,7 +494,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "serve\tdirtyreload",
     "serve\tlivereload"
@@ -968,7 +968,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "serve\topen"
    ],
@@ -994,7 +994,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "1.5.1": {
    "date": "2023-07-27",
@@ -1003,7 +1003,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "1.5.0": {
    "date": "2023-07-26",
@@ -1012,7 +1012,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "1.4.3": {
    "date": "2023-05-02",
@@ -1021,7 +1021,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tcolor",
     "serve\tclean",
@@ -1093,7 +1093,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "1.4.1": {
    "date": "2022-10-15",
@@ -1102,7 +1102,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "1.4.0": {
    "date": "2022-09-27",
@@ -1111,7 +1111,82 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
+  },
+  "1.3.1": {
+   "date": "2022-07-19",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "1.3.0": {
+   "date": "2022-03-26",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "revert": {
+    "gh_deploy\tmessage": {
+     "flags": [
+      "--message",
+      "-m"
+     ],
+     "negation": "",
+     "help": "A commit message to use when committing to the Github Pages remote branch",
+     "type": "str",
+     "default": null,
+     "choices": []
+    },
+    "gh_deploy\tremote_branch": {
+     "flags": [
+      "--remote-branch",
+      "-b"
+     ],
+     "negation": "",
+     "help": "The remote branch to commit to for Github Pages",
+     "type": "str",
+     "default": null,
+     "choices": []
+    },
+    "gh_deploy\tremote_name": {
+     "flags": [
+      "--remote-name",
+      "-r"
+     ],
+     "negation": "",
+     "help": "The remote name to commit to for Github Pages",
+     "type": "str",
+     "default": null,
+     "choices": []
+    }
+   }
+  },
+  "1.2.4": {
+   "date": "2022-03-26",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "gh_deploy\tno_history",
+    "serve\twatch"
+   ]
+  },
+  "1.2.3": {
+   "date": "2021-10-12",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
   }
  }
 }

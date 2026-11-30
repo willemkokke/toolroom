@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "tool": "twine",
- "observed_from": "4.0.1",
+ "observed_from": "3.5.0",
  "base": {
   "version": "7.0.0",
   "date": "2026-07-29",
@@ -10,7 +10,7 @@
    "Windows",
    "macOS"
   ],
-  "extractor": 3,
+  "extractor": 4,
   "surface": {
    "help": "",
    "verbs": {
@@ -235,7 +235,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "6.1.0": {
    "date": "2025-01-21",
@@ -244,7 +244,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "6.0.1": {
    "date": "2024-12-01",
@@ -253,7 +253,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "6.0.0": {
    "date": "2024-11-30",
@@ -262,7 +262,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "5.1.1": {
    "date": "2024-06-26",
@@ -271,7 +271,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "5.1.0": {
    "date": "2024-05-16",
@@ -280,7 +280,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "5.0.0": {
    "date": "2024-02-11",
@@ -289,7 +289,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "upload\tattestations"
    ]
@@ -301,7 +301,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "4.0.1": {
    "date": "2022-06-01",
@@ -310,7 +310,61 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
+  },
+  "4.0.0": {
+   "date": "2022-03-31",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "3.8.0": {
+   "date": "2022-02-02",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "3.7.1": {
+   "date": "2021-12-07",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "3.7.0": {
+   "date": "2021-12-01",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "3.6.0": {
+   "date": "2021-11-10",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "3.5.0": {
+   "date": "2021-11-03",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
   }
  }
 }

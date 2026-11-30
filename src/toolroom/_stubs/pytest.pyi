@@ -20,6 +20,7 @@ class Pytest(ToolBase[_R]):
         *args: str | PathLike[str],
         assert_: Value = ...,
         basetemp: Value = ...,
+        c: Value = ...,
         cache_clear: Flag = ...,
         cache_show: Value = ...,
         capture: Value = ...,
@@ -59,6 +60,8 @@ class Pytest(ToolBase[_R]):
         ignore: Value = ...,
         ignore_glob: Value = ...,
         import_mode: Flag = ...,
+        junit_prefix: Value = ...,
+        junit_xml: Value = ...,
         junitprefix: Value = ...,
         junitxml: Value = ...,
         k: Value = ...,
@@ -126,6 +129,7 @@ class Pytest(ToolBase[_R]):
         Args:
             assert_: Control assertion debugging tools.
             basetemp: Base temporary directory for this test run.
+            c: Load configuration from `file` instead of trying to locate one of the implicit configuration files. Gone since 7.4.0.
             cache_clear: Remove all cache contents at start of test run.
             cache_show: Show cache contents, don't perform collection or tests. Defaults to `*`.
             capture: Per-test capturing method: one of fd|sys|no|tee-sys.
@@ -134,7 +138,7 @@ class Pytest(ToolBase[_R]):
             collect_only: Only collect tests, don't execute them.
             color: Color terminal output (yes/no/auto).
             confcutdir: Only load conftest.py's relative to specified dir.
-            config_file: Load configuration from `FILE` instead of trying to locate one of the implicit configuration files.
+            config_file: Load configuration from `FILE` instead of trying to locate one of the implicit configuration files. Added in 7.4.0.
             continue_on_collection_errors: Force test execution even if collection errors occur.
             cov: Path or package name to measure during execution (multi-allowed).
             cov_append: Do not delete coverage but append to current.
@@ -142,7 +146,7 @@ class Pytest(ToolBase[_R]):
             cov_config: Config file for coverage.
             cov_context: Dynamic contexts to use.
             cov_fail_under: Fail if the total coverage is less than MIN.
-            cov_precision: Override the reporting precision.
+            cov_precision: Override the reporting precision. Added in 8.3.4.
             cov_report: Type of report to generate: term, term-missing, annotate, html, xml, json, markdown, markdown-append, lcov (multi-allowed).
             cov_reset: Reset cov sources accumulated in options so far.
             debug: Store internal tracing debug information in this log file.
@@ -165,8 +169,10 @@ class Pytest(ToolBase[_R]):
             ignore: Ignore path during collection (multi-allowed).
             ignore_glob: Ignore path pattern during collection (multi-allowed).
             import_mode: Prepend/append to sys.path when importing test modules and conftest files.
-            junitprefix: Prepend prefix to classnames in junit-xml output.
-            junitxml: Create junit-xml style report file at given path.
+            junit_prefix: Prepend prefix to classnames in junit-xml output. Gone since 8.3.4.
+            junit_xml: Create junit-xml style report file at given path. Gone since 8.3.4.
+            junitprefix: Prepend prefix to classnames in junit-xml output. Added in 8.3.4.
+            junitxml: Create junit-xml style report file at given path. Added in 8.3.4.
             k: Only run tests which match the given substring expression.
             keep_duplicates: Keep duplicate tests.
             lf: Rerun only the tests that failed at the last run (or all if none failed).
@@ -181,7 +187,7 @@ class Pytest(ToolBase[_R]):
             log_file_date_format: Log date format used by the logging module.
             log_file_format: Log format used by the logging module.
             log_file_level: Log file logging level.
-            log_file_mode: Log file open mode.
+            log_file_mode: Log file open mode. Added in 8.1.0.
             log_format: Log format used by the logging module.
             log_level: Level of messages to catch/display.
             m: Only run tests matching given mark expression.
@@ -191,7 +197,7 @@ class Pytest(ToolBase[_R]):
             nf: Run tests from new files first, then the rest of the tests sorted by file mtime.
             no_cov: Disable coverage report completely (useful for debuggers).
             no_cov_on_fail: Do not report coverage if test run fails.
-            no_fold_skipped: Do not fold skipped tests in short summary.
+            no_fold_skipped: Do not fold skipped tests in short summary. Added in 8.3.0.
             no_header: Disable header.
             no_summary: Disable summary.
             noconftest: Don't load any conftest.py files.
@@ -224,7 +230,7 @@ class Pytest(ToolBase[_R]):
             trace_config: Trace considerations of conftest.py files.
             verbose: Increase verbosity.
             verbosity: Set verbosity.
-            xfail_tb: Show tracebacks for xfail (as long as --tb != no).
+            xfail_tb: Show tracebacks for xfail (as long as --tb != no). Added in 8.3.0.
         """
         ...
     @property

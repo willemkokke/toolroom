@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "tool": "pytest",
- "observed_from": "8.3.5",
+ "observed_from": "7.3.2",
  "base": {
   "version": "9.1.1",
   "date": "2026-07-29",
@@ -10,7 +10,7 @@
    "Windows",
    "macOS"
   ],
-  "extractor": 3,
+  "extractor": 4,
   "surface": {
    "help": "",
    "verbs": {
@@ -1053,7 +1053,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "9.0.3": {
    "date": "2026-04-07",
@@ -1062,7 +1062,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tmax_warnings",
     "\treport_chars"
@@ -1087,7 +1087,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "9.0.1": {
    "date": "2025-11-12",
@@ -1096,7 +1096,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "9.0.0": {
    "date": "2025-11-08",
@@ -1105,7 +1105,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "8.4.2": {
    "date": "2025-09-04",
@@ -1114,7 +1114,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "revert": {
     "\tcov_report": {
      "flags": [
@@ -1176,7 +1176,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "8.4.0": {
    "date": "2025-06-02",
@@ -1185,7 +1185,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "8.3.5": {
    "date": "2025-03-02",
@@ -1194,12 +1194,266 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tdisable_plugin_autoload",
     "\tforce_short_summary",
     "\tsw_reset"
    ]
+  },
+  "8.3.4": {
+   "date": "2024-12-01",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "8.3.3": {
+   "date": "2024-09-10",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "\tcov_precision",
+    "\tjunitprefix",
+    "\tjunitxml"
+   ],
+   "add": {
+    "\tjunit_prefix": {
+     "flags": [
+      "--junit-prefix"
+     ],
+     "negation": "",
+     "help": "Prepend prefix to classnames in junit-xml output",
+     "type": "str",
+     "default": null,
+     "choices": []
+    },
+    "\tjunit_xml": {
+     "flags": [
+      "--junit-xml"
+     ],
+     "negation": "",
+     "help": "Create junit-xml style report file at given path",
+     "type": "str",
+     "default": null,
+     "choices": []
+    }
+   }
+  },
+  "8.3.2": {
+   "date": "2024-07-25",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "8.3.1": {
+   "date": "2024-07-20",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "8.3.0": {
+   "date": "2024-07-20",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "8.2.2": {
+   "date": "2024-06-04",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "\tno_fold_skipped",
+    "\txfail_tb"
+   ]
+  },
+  "8.2.1": {
+   "date": "2024-05-19",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "8.2.0": {
+   "date": "2024-04-27",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "8.1.2": {
+   "date": "2024-04-26",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "8.1.1": {
+   "date": "2024-03-09",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "8.1.0": {
+   "date": "2024-03-03",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "8.0.2": {
+   "date": "2024-02-24",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "\tlog_file_mode"
+   ]
+  },
+  "8.0.1": {
+   "date": "2024-02-16",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "8.0.0": {
+   "date": "2024-01-27",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "revert": {
+    "\tdoctest_ignore_import_errors": {
+     "flags": [
+      "--doctest-ignore-import-errors"
+     ],
+     "negation": "",
+     "help": "Ignore doctest ImportErrors",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    }
+   }
+  },
+  "7.4.4": {
+   "date": "2023-12-31",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "7.4.3": {
+   "date": "2023-10-24",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "7.4.2": {
+   "date": "2023-09-07",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "7.4.1": {
+   "date": "2023-09-02",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "7.4.0": {
+   "date": "2023-06-23",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "revert": {
+    "\tlfnf": {
+     "flags": [
+      "--last-failed-no-failures",
+      "--lfnf"
+     ],
+     "negation": "",
+     "help": "Which tests to run with no previously (known) failures",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    }
+   }
+  },
+  "7.3.2": {
+   "date": "2023-06-10",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "\tconfig_file"
+   ],
+   "add": {
+    "\tc": {
+     "flags": [
+      "-c"
+     ],
+     "negation": "",
+     "help": "Load configuration from `file` instead of trying to locate one of the implicit configuration files",
+     "type": "str",
+     "default": null,
+     "choices": []
+    }
+   }
   }
  }
 }

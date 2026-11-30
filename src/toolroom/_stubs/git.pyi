@@ -239,6 +239,7 @@ class Git(ToolBase[_R]):
             no_checkout: Flag = ...,
             no_hardlinks: Flag = ...,
             no_reject_shallow: Flag = ...,
+            no_tags: Flag = ...,
             origin: Value = ...,
             progress: Flag = ...,
             quiet: Flag = ...,
@@ -278,6 +279,7 @@ class Git(ToolBase[_R]):
                 no_checkout: Do not checkout HEAD after the clone is complete.
                 no_hardlinks: Force the cloning process from a repository on a local filesystem to copy the files under the .git/objects directory instead of using hardlinks.
                 no_reject_shallow: Fail if the source repository is a shallow repository. Added in 2.54.0.
+                no_tags: Don't clone any tags, and set remote.<remote>.tagOpt=--no-tags in the config, ensuring that future git pull and git fetch operations won't follow any tags. Gone since 2.49.0.
                 origin: Instead of using the remote name origin to keep track of the upstream repository, use <name>.
                 progress: Report progress status on the standard error stream by default when attached to a terminal, unless --quiet is specified.
                 quiet: Operate quietly.
@@ -285,7 +287,7 @@ class Git(ToolBase[_R]):
                 ref_format: Specify the given ref storage format for the repository.
                 reference: If the reference <repository> is on the local machine, automatically setup .git/objects/info/alternates to obtain objects from the reference <repository>.
                 remote_submodules: All submodules which are cloned will use the status of the submodule's remote-tracking branch to update the submodule, rather than the superproject's recorded SHA-1. Added in 2.52.0.
-                revision: Create a new repository, and fetch the history leading to the given revision <rev> (and nothing else), without making any remote-tracking branch, and without making any local branch, and detach HEAD to <rev>.
+                revision: Create a new repository, and fetch the history leading to the given revision <rev> (and nothing else), without making any remote-tracking branch, and without making any local branch, and detach HEAD to <rev>. Added in 2.49.0.
                 separate_git_dir: Instead of placing the cloned repository where it is supposed to be, place the cloned repository at the specified directory, then make a filesystem-agnostic Git symbolic link to there.
                 server_option: Transmit the given string to the server when communicating using protocol version 2.
                 shallow_exclude: Create a shallow clone with a history, excluding commits reachable from a specified remote branch or tag. May be repeated: a list emits the flag once per item.
@@ -1382,7 +1384,7 @@ class Git(ToolBase[_R]):
                 is_shallow_repository: When the repository is shallow print "true", otherwise "false".
                 no_revs: Do not output flags and parameters meant for git rev-list command.
                 not_: When showing object names, prefix them with ^ and strip ^ prefix from the object names that already have one.
-                output_object_format: Allow oids to be input from any object format that the current repository supports.
+                output_object_format: Allow oids to be input from any object format that the current repository supports. Added in 2.45.0.
                 parseopt: Use git rev-parse in option parsing mode (see PARSEOPT section below).
                 path_format: Controls the behavior of certain other options.
                 prefix: Behave as if git rev-parse was invoked from the <arg> subdirectory of the working tree. May be repeated: a list emits the flag once per item.
@@ -1600,7 +1602,7 @@ class Git(ToolBase[_R]):
                 points_at: Only list tags of <object> (HEAD if not specified).
                 sign: Make a cryptographically signed tag, using the default signing key. `sign=off` emits `--no-sign`.
                 sort: Sort based on the key given.
-                trailer: Specify a (<token>, <value>) pair that should be applied as a trailer. May be repeated: a list emits the flag once per item.
+                trailer: Specify a (<token>, <value>) pair that should be applied as a trailer. May be repeated: a list emits the flag once per item. Added in 2.46.0.
                 verify: Verify the cryptographic signature of the given tags.
             """
             ...
@@ -1701,8 +1703,8 @@ class Git(ToolBase[_R]):
             literal_pathspecs: Treat pathspecs literally (i.e.
             man_path: Print the manpath (see man(1)) for the man pages for this version of Git and exit.
             namespace: Set the Git namespace.
-            no_advice: Disable all advice hints from being printed.
-            no_lazy_fetch: Do not fetch missing objects from the promisor remote on demand.
+            no_advice: Disable all advice hints from being printed. Added in 2.46.0.
+            no_lazy_fetch: Do not fetch missing objects from the promisor remote on demand. Added in 2.45.0.
             no_optional_locks: Do not perform optional operations that require locks.
             no_pager: Do not pipe Git output into a pager.
             no_replace_objects: Do not use replacement refs to replace Git objects.

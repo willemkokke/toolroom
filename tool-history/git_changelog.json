@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "tool": "git_changelog",
- "observed_from": "2.7.0",
+ "observed_from": "1.0.0",
  "base": {
   "version": "2.9.7",
   "date": "2026-08-20",
@@ -10,7 +10,7 @@
    "Windows",
    "macOS"
   ],
-  "extractor": 3,
+  "extractor": 4,
   "surface": {
    "help": "Automatic Changelog generator using Jinja2 templates.",
    "verbs": {
@@ -286,7 +286,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.9.5": {
    "date": "2026-07-29",
@@ -295,7 +295,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.9.4": {
    "date": "2026-04-29",
@@ -304,7 +304,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.9.3": {
    "date": "2026-03-26",
@@ -313,7 +313,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.9.2": {
    "date": "2026-03-20",
@@ -322,7 +322,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.9.1": {
    "date": "2026-03-17",
@@ -331,7 +331,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.9.0": {
    "date": "2026-03-13",
@@ -340,7 +340,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.8.1": {
    "date": "2026-03-12",
@@ -349,7 +349,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.8.0": {
    "date": "2026-03-12",
@@ -358,7 +358,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.7.1": {
    "date": "2026-01-30",
@@ -367,7 +367,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "2.7.0": {
    "date": "2025-11-21",
@@ -376,7 +376,257 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
+  },
+  "2.6.3": {
+   "date": "2025-09-18",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "\tinclude_all"
+   ]
+  },
+  "2.6.2": {
+   "date": "2025-09-03",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.6.1": {
+   "date": "2025-09-01",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.6.0": {
+   "date": "2025-09-01",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.5.3": {
+   "date": "2024-11-26",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "\tbumped_version"
+   ]
+  },
+  "2.5.2": {
+   "date": "2024-04-04",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.5.1": {
+   "date": "2024-04-01",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.4.1": {
+   "date": "2024-03-14",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "\tjinja_context",
+    "\tversioning"
+   ]
+  },
+  "2.4.0": {
+   "date": "2023-11-04",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "\tconvention"
+   ],
+   "add": {
+    "\tstyle": {
+     "flags": [
+      "--commit-style",
+      "--convention",
+      "--style",
+      "-c"
+     ],
+     "negation": "",
+     "help": "The commit convention to match against",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    }
+   },
+   "revert": {
+    "\tprovider": {
+     "flags": [
+      "--provider",
+      "-p"
+     ],
+     "negation": "",
+     "help": "Explicitly specify the repository provider",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    },
+    "\ttemplate": {
+     "flags": [
+      "--template",
+      "-t"
+     ],
+     "negation": "",
+     "help": "The Jinja2 template to use",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    }
+   }
+  },
+  "2.3.2": {
+   "date": "2023-10-25",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "\tfilter_commits",
+    "\tno_zerover"
+   ]
+  },
+  "2.3.1": {
+   "date": "2023-10-10",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "\tdebug_info"
+   ]
+  },
+  "2.3.0": {
+   "date": "2023-10-08",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "2.2.0": {
+   "date": "2023-08-17",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "\tbump",
+    "\tconfig_file",
+    "\tprovider"
+   ],
+   "revert": {
+    "\tbump_latest": {
+     "flags": [
+      "--bump-latest",
+      "-b"
+     ],
+     "negation": "",
+     "help": "Guess the new latest version by bumping the previous one based on the set of unreleased commits",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    }
+   }
+  },
+  "2.1.0": {
+   "date": "2023-08-04",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "\tomit_empty_versions"
+   ]
+  },
+  "2.0.0": {
+   "date": "2023-07-03",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "revert": {
+    "\tparse_refs": {
+     "flags": [
+      "--parse-refs",
+      "-r"
+     ],
+     "negation": "",
+     "help": "Parse provider-specific references in commit messages (GitHub/GitLab issues, PRs, etc.)",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    }
+   }
+  },
+  "1.0.1": {
+   "date": "2023-05-10",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "\tinput",
+    "\trelease_notes"
+   ]
+  },
+  "1.0.0": {
+   "date": "2023-02-04",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
   }
  }
 }

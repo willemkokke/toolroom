@@ -72,46 +72,46 @@ class GitCliff(ToolBase[_R]):
         Args:
             azure_devops_repo: Sets the Azure DevOps repository. Added in 2.11.0.
             azure_devops_token: Sets the Azure DevOps API token. Added in 2.11.0.
-            bitbucket_repo: Sets the Bitbucket repository.
-            bitbucket_token: Sets the Bitbucket API token.
+            bitbucket_repo: Sets the Bitbucket repository. Added in 2.3.0.
+            bitbucket_token: Sets the Bitbucket API token. Added in 2.3.0.
             body: Sets the template for the changelog body.
-            bump: Bumps the version for unreleased changes.
-            bumped_version: Prints bumped version for unreleased changes.
+            bump: Bumps the version for unreleased changes. Added in 1.4.0.
+            bumped_version: Prints bumped version for unreleased changes. Added in 2.0.2.
             config: Sets the configuration file. Defaults to `cliff.toml`.
             config_url: Sets the URL for the configuration file. Added in 2.9.1.
             context: Prints changelog context as JSON.
-            count_tags: Sets the tags to count in the changelog.
+            count_tags: Sets the tags to count in the changelog. Added in 2.5.0.
             current: Processes the commits that belong to the current tag.
             exclude_path: Sets the path to exclude related commits. May be repeated: a list emits the flag once per item.
-            from_context: Generates changelog from a JSON context.
-            gitea_repo: Sets the Gitea repository.
-            gitea_token: Sets the Gitea API token.
-            github_repo: Sets the GitHub repository.
-            github_token: Sets the GitHub API token.
-            gitlab_repo: Sets the GitLab repository.
-            gitlab_token: Sets the GitLab API token.
-            ignore_tags: Sets the tags to ignore in the changelog.
+            from_context: Generates changelog from a JSON context. Added in 2.5.0.
+            gitea_repo: Sets the Gitea repository. Added in 2.4.0.
+            gitea_token: Sets the Gitea API token. Added in 2.4.0.
+            github_repo: Sets the GitHub repository. Added in 2.0.2.
+            github_token: Sets the GitHub API token. Added in 2.0.2.
+            gitlab_repo: Sets the GitLab repository. Added in 2.3.0.
+            gitlab_token: Sets the GitLab API token. Added in 2.3.0.
+            ignore_tags: Sets the tags to ignore in the changelog. Added in 2.4.0.
             include_path: Sets the path to include related commits. May be repeated: a list emits the flag once per item.
             init: Writes the default configuration file to cliff.toml.
             latest: Processes the commits starting from the latest tag.
-            no_exec: Disables the external command execution.
+            no_exec: Disables the external command execution. Added in 2.0.2.
             offline: Disable network access for remote repositories. Added in 2.12.0.
             output: Writes output to the given file.
             prepend: Prepends entries to the given changelog file.
             repository: Sets the git repository. May be repeated: a list emits the flag once per item.
-            skip_commit: Sets commits that will be skipped in the changelog. May be repeated: a list emits the flag once per item.
+            skip_commit: Sets commits that will be skipped in the changelog. May be repeated: a list emits the flag once per item. Added in 2.0.2.
             skip_tags: Sets the tags to skip in the changelog. Added in 2.12.0.
             sort: Sets sorting of the commits inside sections. Defaults to `oldest`.
             strip: Strips the given parts from the changelog.
             tag: Sets the tag for the latest version.
-            tag_pattern: Sets the regex for matching git tags.
+            tag_pattern: Sets the regex for matching git tags. Added in 2.1.1.
             topo_order: Sorts the tags topologically.
             unreleased: Processes the commits that do not belong to a tag.
-            use_branch_tags: Include only the tags that belong to the current branch.
+            use_branch_tags: Include only the tags that belong to the current branch. Added in 2.6.0.
             use_native_tls: Load TLS certificates from the native certificate store. Added in 2.8.0.
             verbose: Increases the logging verbosity.
             with_commit: Sets custom commit messages to include in the changelog. May be repeated: a list emits the flag once per item.
-            with_tag_message: Sets custom message for the latest release.
+            with_tag_message: Sets custom message for the latest release. Added in 2.4.0.
             workdir: Sets the working directory.
         """
         ...

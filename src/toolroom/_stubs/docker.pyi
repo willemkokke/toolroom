@@ -96,6 +96,7 @@ class Docker(ToolBase[_R]):
                 dry_run: Flag = ...,
                 env: Value = ...,
                 index: Value = ...,
+                no_TTY: Value = ...,
                 no_tty: Flag = ...,
                 privileged: Flag = ...,
                 user: Value = ...,
@@ -109,7 +110,8 @@ class Docker(ToolBase[_R]):
                     dry_run: Execute command in dry run mode.
                     env: Set environment variables. May be repeated: a list emits the flag once per item.
                     index: Index of the container if service has multiple replicas.
-                    no_tty: Disable pseudo-TTY allocation. Defaults to `True`.
+                    no_TTY: Disable pseudo-TTY allocation. Defaults to `True`. Gone since 28.5.0.
+                    no_tty: Disable pseudo-TTY allocation. Defaults to `True`. Added in 28.5.0.
                     privileged: Give extended privileges to the process.
                     user: Run the command as this user.
                     workdir: Path to workdir directory for this command.
@@ -417,38 +419,38 @@ class Docker(ToolBase[_R]):
                 call: Set method for evaluating build ("check", "outline", "targets"). Defaults to `build`.
                 cgroup_parent: Set the parent cgroup for the "RUN" instructions during build.
                 check: Shorthand for "--call=check".
-                compress: Compress the build context using gzip. Not available on Linux, Windows and macOS.
-                cpu_period: Limit the CPU CFS (Completely Fair Scheduler) period. Not available on Linux, Windows and macOS.
-                cpu_quota: Limit the CPU CFS (Completely Fair Scheduler) quota. Not available on Linux, Windows and macOS.
-                cpu_shares: CPU shares (relative weight). Not available on Linux, Windows and macOS.
-                cpuset_cpus: CPUs in which to allow execution (0-3, 0,1). Not available on Linux, Windows and macOS.
-                cpuset_mems: MEMs in which to allow execution (0-3, 0,1). Not available on Linux, Windows and macOS.
+                compress: Compress the build context using gzip. Added in 29.4.1. Not available on Linux, Windows and macOS.
+                cpu_period: Limit the CPU CFS (Completely Fair Scheduler) period. Added in 29.4.1. Not available on Linux, Windows and macOS.
+                cpu_quota: Limit the CPU CFS (Completely Fair Scheduler) quota. Added in 29.4.1. Not available on Linux, Windows and macOS.
+                cpu_shares: CPU shares (relative weight). Added in 29.4.1. Not available on Linux, Windows and macOS.
+                cpuset_cpus: CPUs in which to allow execution (0-3, 0,1). Added in 29.4.1. Not available on Linux, Windows and macOS.
+                cpuset_mems: MEMs in which to allow execution (0-3, 0,1). Added in 29.4.1. Not available on Linux, Windows and macOS.
                 debug: Enable debug logging.
                 file: Name of the Dockerfile. Defaults to `PATH/Dockerfile`.
-                force_rm: Always remove intermediate containers. Not available on Linux, Windows and macOS.
+                force_rm: Always remove intermediate containers. Added in 29.4.1. Not available on Linux, Windows and macOS.
                 iidfile: Write the image ID to a file.
-                isolation: Container isolation technology. Not available on Linux, Windows and macOS.
+                isolation: Container isolation technology. Added in 29.4.1. Not available on Linux, Windows and macOS.
                 label: Set metadata for an image. May be repeated: a list emits the flag once per item.
                 load: Shorthand for "--output=type=docker".
-                memory: Memory limit. Not available on Linux, Windows and macOS.
-                memory_swap: Swap limit equal to memory plus swap: -1 to enable unlimited swap. Not available on Linux, Windows and macOS.
+                memory: Memory limit. Added in 29.4.1. Not available on Linux, Windows and macOS.
+                memory_swap: Swap limit equal to memory plus swap: -1 to enable unlimited swap. Added in 29.4.1. Not available on Linux, Windows and macOS.
                 metadata_file: Write build result metadata to a file.
                 network: Set the networking mode for the "RUN" instructions during build. Defaults to `default`.
                 no_cache: Do not use cache when building the image.
                 no_cache_filter: Do not cache specified stages. May be repeated: a list emits the flag once per item.
                 output: Output destination (format: "type=local,dest=path"). May be repeated: a list emits the flag once per item.
                 platform: Set target platform for build. May be repeated: a list emits the flag once per item.
-                policy: Policy configuration (format: "filename=path[,filename=path][,reset=true|false][,disabled=true|false][,strict=true|false][,log-level=level]"). May be repeated: a list emits the flag once per item.
+                policy: Policy configuration (format: "filename=path[,filename=path][,reset=true|false][,disabled=true|false][,strict=true|false][,log-level=level]"). May be repeated: a list emits the flag once per item. Added in 29.2.0.
                 progress: Set type of progress output ("auto", "none", "plain", "quiet", "rawjson", "tty"). Defaults to `auto`.
                 provenance: Shorthand for "--attest=type=provenance".
                 pull: Always attempt to pull all referenced images.
                 push: Shorthand for "--output=type=registry,unpack=false".
                 quiet: Suppress the build output and print image ID on success.
                 resource: Resource limits for build containers (format: "memory=2g", "cpu-quota=50000"). May be repeated: a list emits the flag once per item. Added in 29.6.0.
-                rm: Remove intermediate containers after a successful build. Defaults to `True`. Not available on Linux, Windows and macOS.
+                rm: Remove intermediate containers after a successful build. Defaults to `True`. Added in 29.4.1. Not available on Linux, Windows and macOS.
                 sbom: Shorthand for "--attest=type=sbom".
                 secret: Secret to expose to the build (format: "id=mysecret[,src=/local/secret]"). May be repeated: a list emits the flag once per item.
-                security_opt: Security options. Not available on Linux, Windows and macOS.
+                security_opt: Security options. Added in 29.4.1. Not available on Linux, Windows and macOS.
                 shm_size: Shared memory size for build containers.
                 ssh: SSH agent socket or keys to expose to the build (format: "default|<id>[=<socket>|<key>[,<key>]]"). May be repeated: a list emits the flag once per item.
                 tag: Image identifier (format: "[registry/]repository[:tag]"). May be repeated: a list emits the flag once per item.
@@ -591,6 +593,7 @@ class Docker(ToolBase[_R]):
             /,
             *args: str | PathLike[str],
             all_tags: Flag = ...,
+            disable_content_trust: Flag = ...,
             platform: Value = ...,
             quiet: Flag = ...,
             **flags: Any,
@@ -599,6 +602,7 @@ class Docker(ToolBase[_R]):
 
             Args:
                 all_tags: Download all tagged images in the repository.
+                disable_content_trust: Skip image verification. Defaults to `True`. Gone since 29.0.0.
                 platform: Set platform if server is multi-platform capable.
                 quiet: Suppress verbose output.
             """
@@ -614,6 +618,7 @@ class Docker(ToolBase[_R]):
             /,
             *args: str | PathLike[str],
             all_tags: Flag = ...,
+            disable_content_trust: Flag = ...,
             platform: Value = ...,
             quiet: Flag = ...,
             **flags: Any,
@@ -622,6 +627,7 @@ class Docker(ToolBase[_R]):
 
             Args:
                 all_tags: Push all tags of an image to the repository.
+                disable_content_trust: Skip image signing. Defaults to `True`. Gone since 29.0.0.
                 platform: Push a platform-specific manifest as a single-platform image to the registry.
                 quiet: Suppress verbose output.
             """
@@ -664,6 +670,7 @@ class Docker(ToolBase[_R]):
             device_read_iops: Value = ...,
             device_write_bps: Value = ...,
             device_write_iops: Value = ...,
+            disable_content_trust: Flag = ...,
             dns: Value = ...,
             dns_option: Value = ...,
             dns_search: Value = ...,
@@ -689,6 +696,7 @@ class Docker(ToolBase[_R]):
             ip6: Value = ...,
             ipc: Value = ...,
             isolation: Value = ...,
+            kernel_memory: Value = ...,
             label: Value = ...,
             label_file: Value = ...,
             link: Value = ...,
@@ -770,6 +778,7 @@ class Docker(ToolBase[_R]):
                 device_read_iops: Limit read rate (IO per second) from a device. Defaults to `[]`.
                 device_write_bps: Limit write rate (bytes per second) to a device. Defaults to `[]`.
                 device_write_iops: Limit write rate (IO per second) to a device. Defaults to `[]`.
+                disable_content_trust: Skip image verification. Defaults to `True`. Gone since 29.0.0.
                 dns: Set custom DNS servers.
                 dns_option: Set DNS options.
                 dns_search: Set custom DNS search domains.
@@ -795,6 +804,7 @@ class Docker(ToolBase[_R]):
                 ip6: IPv6 address (e.g., 2001:db8::33).
                 ipc: IPC mode to use.
                 isolation: Container isolation technology.
+                kernel_memory: Kernel memory limit. Gone since 29.0.0.
                 label: Set meta data on a container.
                 label_file: Read in a line delimited file of labels.
                 link: Add link to another container.

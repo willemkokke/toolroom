@@ -80,6 +80,7 @@ class Mypy(ToolBase[_R]):
         no_warn_no_return: Flag = ...,
         non_interactive: Flag = ...,
         num_workers: Value = ...,
+        old_type_inference: Flag = ...,
         package: Value = ...,
         pdb: Flag = ...,
         platform: Value = ...,
@@ -120,7 +121,7 @@ class Mypy(ToolBase[_R]):
 
         Args:
             allow_redefinition: Allow flexible variable redefinition with a new type (inverse: --disallow-redefinition).
-            allow_redefinition_new: Deprecated alias for --allow-redefinition (inverse: --disallow-redefinition-new).
+            allow_redefinition_new: Deprecated alias for --allow-redefinition (inverse: --disallow-redefinition-new). Added in 1.18.1.
             allow_redefinition_old: Allow restricted, unconditional variable redefinition with a new type (inverse: --disallow-redefinition-old). Added in 1.20.0.
             allow_untyped_globals: Suppress toplevel errors caused by missing annotations (inverse: --disallow-untyped-globals).
             always_false: Additional variable to be considered False (may be repeated). May be repeated: a list emits the flag once per item.
@@ -132,7 +133,7 @@ class Mypy(ToolBase[_R]):
             config_file: Configuration file, must have a [mypy] section (defaults to mypy.ini, .mypy.ini, pyproject.toml, setup.cfg).
             custom_typeshed_dir: Use the custom typeshed in DIR.
             custom_typing_module: Use a custom typing module.
-            deprecated_calls_exclude: Disable deprecated warnings for functions/methods coming from specific package, module, or class.
+            deprecated_calls_exclude: Disable deprecated warnings for functions/methods coming from specific package, module, or class. Added in 1.16.0.
             disable_error_code: Disable a specific error code.
             disallow_any_decorated: Disallow functions that have Any in their signature after decorator transformation.
             disallow_any_explicit: Disallow explicit Any in type positions.
@@ -147,18 +148,18 @@ class Mypy(ToolBase[_R]):
             enable_error_code: Enable a specific error code.
             enable_incomplete_feature: Enable support of incomplete/experimental features for early preview.
             exclude: Regular expression to match file names, directory names or paths which mypy should ignore while recursively discovering files to check, e.g. --exclude '/setup\\.py$'. May be repeated: a list emits the flag once per item.
-            exclude_gitignore: Use .gitignore file(s) to exclude files from checking (in addition to any explicit --exclude if present) (inverse: --no-exclude-gitignore).
+            exclude_gitignore: Use .gitignore file(s) to exclude files from checking (in addition to any explicit --exclude if present) (inverse: --no-exclude-gitignore). Added in 1.16.0.
             explicit_package_bases: Use current directory and MYPYPATH to determine module names of files passed (inverse: --no-explicit-package-bases).
             extra_checks: Enable additional checks that are technically correct but may be impractical in real code.
             find_occurrences: Print out all usages of a class member (experimental).
             fixed_format_cache: Use new fast and compact fixed format cache. Gone since 1.20.0.
             follow_imports: How to treat imports.
-            follow_untyped_imports: Typecheck modules without stubs or py.typed marker.
+            follow_untyped_imports: Typecheck modules without stubs or py.typed marker. Added in 1.14.0.
             hide_error_codes: Hide error codes in error messages (inverse: --show-error-codes).
             ignore_missing_imports: Silently ignore imports of missing modules.
             implicit_optional: Assume arguments with default values of None are Optional (inverse: --no-implicit-optional).
             install_types: Install detected missing library stub packages using pip (inverse: --no-install-types).
-            junit_format: If --junit-xml is set, specifies format.
+            junit_format: If --junit-xml is set, specifies format. Added in 1.8.0.
             junit_xml: Write a JUnit XML test result document with type checking results to the given file.
             module: Type-check module; can repeat for more modules.
             native_parser: Enable faster parser that parses directly to mypy AST (inverse: --no-native-parser). Added in 2.0.0.
@@ -175,6 +176,7 @@ class Mypy(ToolBase[_R]):
             no_warn_no_return: Do not warn about functions that end without returning (inverse: --warn-no-return).
             non_interactive: Install stubs without asking for confirmation and hide errors, with --install-types (inverse: --interactive).
             num_workers: Number of separate mypy worker processes (experimental). Added in 2.0.0.
+            old_type_inference: Disable new experimental type inference algorithm. Gone since 1.18.1.
             package: Type-check package recursively; can be repeated. May be repeated: a list emits the flag once per item.
             pdb: Invoke pdb on fatal error.
             platform: Type check special-cased code for the given OS platform (defaults to sys.platform).
@@ -182,7 +184,7 @@ class Mypy(ToolBase[_R]):
             python_executable: Python executable used for finding PEP 561 compliant installed packages and stubs.
             python_version: Type check code assuming it will be running on Python x.y.
             raise_exceptions: Raise exception on fatal error.
-            report_deprecated_as_note: Report importing or using deprecated features as notes instead of errors (inverse: --no-report-deprecated-as-note).
+            report_deprecated_as_note: Report importing or using deprecated features as notes instead of errors (inverse: --no-report-deprecated-as-note). Added in 1.14.0.
             scripts_are_modules: Script x becomes module x instead of __main__.
             shadow_file: When encountering SOURCE_FILE, read and type check the contents of SHADOW_FILE instead.
             show_absolute_path: Show absolute paths to files (inverse: --hide-absolute-path).
@@ -197,7 +199,7 @@ class Mypy(ToolBase[_R]):
             strict: Strict mode; enables the following flags: --disallow-any-generics, --disallow-subclassing-any, --disallow-untyped-calls, --disallow-untyped-defs, --disallow-incomplete- defs, --check-untyped-defs, --disallow-untyped-decorators, --warn-redundant-casts, --warn-unused-ignores, --warn-return-any, --no-implicit-reexport, --strict-equality, --extra-checks.
             strict_bytes: Disable treating bytearray and memoryview as subtypes of bytes (inverse: --no-strict-bytes). Gone since 2.0.0.
             strict_equality: Prohibit equality, identity, and container checks for non-overlapping types (except `None`) (inverse: --no-strict-equality).
-            strict_equality_for_none: Extend `--strict-equality` for `None` checks (inverse: --no-strict-equality-for-none).
+            strict_equality_for_none: Extend `--strict-equality` for `None` checks (inverse: --no-strict-equality-for-none). Added in 1.18.1.
             untyped_calls_exclude: Disable --disallow-untyped-calls for functions/methods coming from specific package, module, or class.
             warn_incomplete_stub: Warn if missing type annotation in typeshed, only relevant with --disallow-untyped-defs or --disallow-incomplete-defs enabled (inverse: --no-warn-incomplete-stub).
             warn_redundant_casts: Warn about casting an expression to its inferred type (inverse: --no-warn-redundant-casts).

@@ -1,16 +1,16 @@
 {
  "schema": 1,
  "tool": "zensical",
- "observed_from": "0.0.41",
+ "observed_from": "0.0.21",
  "base": {
-  "version": "0.0.56",
-  "date": "2026-08-18",
+  "version": "0.0.57",
+  "date": "2026-08-21",
   "platforms": [
    "Linux",
    "Windows",
    "macOS"
   ],
-  "extractor": 3,
+  "extractor": 4,
   "surface": {
    "help": "Zensical - A modern static site generator.",
    "verbs": {
@@ -125,6 +125,15 @@
   }
  },
  "deltas": {
+  "0.0.56": {
+   "date": "2026-08-18",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
   "0.0.55": {
    "date": "2026-08-16",
    "platforms": [
@@ -132,7 +141,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.0.54": {
    "date": "2026-08-13",
@@ -141,7 +150,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.0.53": {
    "date": "2026-08-04",
@@ -150,7 +159,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.0.52": {
    "date": "2026-07-30",
@@ -159,7 +168,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.0.51": {
    "date": "2026-07-29",
@@ -168,7 +177,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.0.50": {
    "date": "2026-07-09",
@@ -177,7 +186,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.0.48": {
    "date": "2026-07-09",
@@ -186,7 +195,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.0.47": {
    "date": "2026-07-05",
@@ -195,7 +204,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.0.46": {
    "date": "2026-06-21",
@@ -204,7 +213,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.0.45": {
    "date": "2026-06-09",
@@ -213,7 +222,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.0.44": {
    "date": "2026-06-04",
@@ -222,7 +231,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.0.43": {
    "date": "2026-05-19",
@@ -231,7 +240,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.0.42": {
    "date": "2026-05-15",
@@ -240,7 +249,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "0.0.41": {
    "date": "2026-05-09",
@@ -249,7 +258,200 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
+  },
+  "0.0.40": {
+   "date": "2026-05-04",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "0.0.39": {
+   "date": "2026-05-01",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "0.0.38": {
+   "date": "2026-04-30",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "0.0.37": {
+   "date": "2026-04-27",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "revert": {
+    "build\tstrict": {
+     "flags": [
+      "--strict",
+      "-s"
+     ],
+     "negation": "",
+     "help": "Strict mode (currently unsupported)",
+     "type": "bool",
+     "default": null,
+     "choices": []
+    }
+   }
+  },
+  "0.0.36": {
+   "date": "2026-04-23",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "0.0.35": {
+   "date": "2026-04-23",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "0.0.34": {
+   "date": "2026-04-21",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "0.0.33": {
+   "date": "2026-04-14",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "0.0.32": {
+   "date": "2026-04-07",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "0.0.31": {
+   "date": "2026-04-01",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "0.0.30": {
+   "date": "2026-03-28",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "0.0.29": {
+   "date": "2026-03-24",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "0.0.28": {
+   "date": "2026-03-19",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "0.0.27": {
+   "date": "2026-03-13",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "0.0.26": {
+   "date": "2026-03-11",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "0.0.25": {
+   "date": "2026-03-10",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "0.0.24": {
+   "date": "2026-02-26",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "0.0.23": {
+   "date": "2026-02-11",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "0.0.22": {
+   "date": "2026-02-11",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "0.0.21": {
+   "date": "2026-02-04",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
   }
  }
 }

@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "tool": "djlint",
- "observed_from": "1.40.8",
+ "observed_from": "1.36.4",
  "base": {
   "version": "1.44.2",
   "date": "2026-08-08",
@@ -10,7 +10,7 @@
    "Windows",
    "macOS"
   ],
-  "extractor": 3,
+  "extractor": 4,
   "surface": {
    "help": "djLint · HTML template linter and formatter.",
    "verbs": {
@@ -516,7 +516,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "1.44.0": {
    "date": "2026-08-04",
@@ -525,7 +525,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "1.43.2": {
    "date": "2026-08-01",
@@ -534,7 +534,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tallow_empty_input"
    ]
@@ -546,7 +546,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "1.43.0": {
    "date": "2026-07-27",
@@ -555,7 +555,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "1.42.3": {
    "date": "2026-07-23",
@@ -564,7 +564,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\tstdin_filename"
    ]
@@ -576,7 +576,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "1.42.1": {
    "date": "2026-07-20",
@@ -585,7 +585,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "1.42.0": {
    "date": "2026-07-20",
@@ -594,7 +594,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "1.41.0": {
    "date": "2026-07-19",
@@ -603,7 +603,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "1.40.10": {
    "date": "2026-07-19",
@@ -612,7 +612,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3,
+   "extractor": 4,
    "drop": [
     "\trules"
    ]
@@ -624,7 +624,7 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
   },
   "1.40.8": {
    "date": "2026-07-17",
@@ -633,7 +633,202 @@
     "Windows",
     "macOS"
    ],
-   "extractor": 3
+   "extractor": 4
+  },
+  "1.40.7": {
+   "date": "2026-07-15",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "1.40.6": {
+   "date": "2026-07-13",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "1.40.5": {
+   "date": "2026-07-12",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "1.40.4": {
+   "date": "2026-07-07",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "1.40.3": {
+   "date": "2026-07-04",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "1.40.2": {
+   "date": "2026-07-03",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "1.40.1": {
+   "date": "2026-07-01",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "1.40.0": {
+   "date": "2026-07-01",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "1.39.7": {
+   "date": "2026-06-30",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "\tsingle_attribute_per_line"
+   ]
+  },
+  "1.39.6": {
+   "date": "2026-06-30",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "1.39.5": {
+   "date": "2026-06-29",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "1.39.4": {
+   "date": "2026-06-24",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "1.39.2": {
+   "date": "2026-06-11",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "1.39.0": {
+   "date": "2026-06-05",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "1.38.2": {
+   "date": "2026-06-05",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "\tpreserve_class_newlines"
+   ]
+  },
+  "1.38.1": {
+   "date": "2026-06-04",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "1.38.0": {
+   "date": "2026-06-04",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4
+  },
+  "1.37.0": {
+   "date": "2026-06-04",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "revert": {
+    "\tconfiguration": {
+     "flags": [
+      "--configuration"
+     ],
+     "negation": "",
+     "help": "Path to global configuration file in djlint.toml or .djlintrc format",
+     "type": "str",
+     "default": null,
+     "choices": []
+    }
+   }
+  },
+  "1.36.4": {
+   "date": "2024-12-24",
+   "platforms": [
+    "Linux",
+    "Windows",
+    "macOS"
+   ],
+   "extractor": 4,
+   "drop": [
+    "\tformat_attribute_js_json",
+    "\tformat_attribute_js_json_min_props",
+    "\tformat_attribute_js_json_pattern",
+    "\tgithub_output"
+   ]
   }
  }
 }
